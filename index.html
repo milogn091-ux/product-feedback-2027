@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intenza 2027 新品體驗回饋</title>
+<style>
+:root{--ink:#16181d;--ink2:#5a606b;--line:#e2e4e9;--bg:#f4f5f7;--card:#fff;--gold:#f5a524;--dark:#1c1f25;--ok:#1a8a4a;--bar:#2f6db5;--bar-soft:#e3ecf7;--warn:#b54708}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);font-size:20px;line-height:1.45}
+button{font-family:inherit;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px 40px}
+.brand{font-size:13px;letter-spacing:.14em;color:var(--ink2);font-weight:700}
+.pcard{background:var(--dark);color:#fff;border-radius:18px;padding:16px 18px;margin:8px 0 12px}
+.pcard .tag{display:inline-block;font-size:14px;background:rgba(255,255,255,.16);padding:2px 10px;border-radius:99px}
+.pcard h1{font-size:30px;margin:6px 0 2px;line-height:1.15}
+.pcard .sub{font-size:17px;opacity:.85}
+.who{font-size:16px;color:var(--ink2);display:flex;justify-content:space-between;align-items:center;margin:0 2px 8px}
+.link{background:none;border:0;color:var(--bar);font-size:16px;text-decoration:underline;padding:6px 0;cursor:pointer}
+.prog{font-size:16px;color:var(--ink2)}
+.pbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px}
+.pbar i{display:block;height:100%;background:var(--gold);transition:width .25s}
+.qtitle{font-size:26px;margin:0 0 4px;line-height:1.3}
+.hint{color:var(--ink2);font-size:18px;margin:0 0 6px}
+.stars{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:12px 0 4px}
+.star{appearance:none;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 0 4px;display:flex;flex-direction:column;align-items:center;cursor:pointer;min-height:74px}
+.star svg{width:36px;height:36px}
+.star svg polygon{fill:#e3e5ea}
+.star.on{border-color:var(--gold);background:#fff8ea}
+.star.on svg polygon{fill:var(--gold)}
+.star span{font-size:17px;color:var(--ink2);font-weight:700}
+.scale{display:flex;justify-content:space-between;font-size:15px;color:var(--ink2);margin:2px 4px 0}
+.readout{text-align:center;min-height:70px;margin:10px 0 4px;font-size:20px;color:var(--ink2)}
+.readout b{font-size:46px;color:var(--ink);line-height:1}
+.readout em{font-style:normal;font-size:24px;color:var(--ink);margin-left:8px}
+.nav{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;font-size:22px;padding:16px;border-radius:14px;border:0;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--dark);color:#fff}
+.btn.pri:disabled{background:#c6c9d0;cursor:default}
+.btn.sec{background:#fff;border:2px solid var(--line);color:var(--ink);flex:0 0 auto;padding:16px 18px}
+.btn.go{background:var(--ok);color:#fff}
+.chips{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.chip{font-size:20px;text-align:left;padding:15px 14px;border-radius:14px;border:2px solid var(--line);background:#fff;display:flex;gap:12px;align-items:center;cursor:pointer;color:var(--ink)}
+.chip .box{width:30px;height:30px;border-radius:8px;border:2px solid #b4b9c3;flex:none;display:grid;place-items:center;font-size:20px;color:#fff}
+.chip.on{border-color:var(--dark);background:#eef0f3}
+.chip.on .box{background:var(--dark);border-color:var(--dark)}
+textarea,input[type=text]{width:100%;font-size:20px;padding:14px;border-radius:14px;border:2px solid var(--line);font-family:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--dark)}
+.tip{font-size:16px;color:var(--ink2);margin:8px 2px}
+.err{background:#fdecea;color:#a1260d;border-radius:12px;padding:12px 14px;font-size:17px;margin-top:12px}
+.done{text-align:center;padding:24px 6px}
+.done .big{font-size:76px;line-height:1}
+.done h2{font-size:30px;margin:10px 0 4px}
+.done p{font-size:20px;color:var(--ink2);margin:4px 0}
+.donelist{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.dl{font-size:16px;padding:6px 12px;border-radius:99px;background:#fff;border:1.5px solid var(--line);color:var(--ink2)}
+.dl.ok{background:#e7f5ec;border-color:#a7d9b9;color:var(--ok);font-weight:700}
+.list h3{font-size:18px;color:var(--ink2);margin:18px 2px 8px}
+.item{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px;font-size:20px;text-align:left;cursor:pointer;color:var(--ink)}
+.item small{display:block;font-size:15px;color:var(--ink2)}
+.item .ck{color:var(--ok);font-weight:700;font-size:16px;white-space:nowrap}
+.demo{background:#fff4e5;color:var(--warn);font-size:14px;text-align:center;padding:6px;border-radius:10px;margin-bottom:8px}
+
+/* ---------- Dashboard ---------- */
+body.dash{font-size:16px;background:#f3f4f6}
+.dwrap{max-width:1280px;margin:0 auto;padding:20px 24px 48px}
+.dhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.dhead h1{font-size:28px;margin:2px 0 0}
+.upd{font-size:14px;color:var(--ink2)}
+.upd .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:middle}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.kpi{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.kpi .k{font-size:14px;color:var(--ink2)}
+.kpi .v{font-size:34px;font-weight:700;line-height:1.1}
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}
+.seg{display:inline-flex;background:#e6e8ec;border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:8px 16px;font-size:15px;border-radius:8px;cursor:pointer;color:var(--ink2);font-weight:600}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+.panel h2{font-size:18px;margin:0 0 4px}
+.panel .note{font-size:13px;color:var(--ink2);margin:0 0 12px}
+.rank{display:grid;grid-template-columns:minmax(150px,240px) 1fr 56px 56px;gap:4px 12px;align-items:center}
+.rank .lbl{font-size:15px;font-weight:600;line-height:1.2}
+.rank .lbl small{display:block;font-weight:400;color:var(--ink2);font-size:12px}
+.track{position:relative;height:24px;background:#f1f2f4;border-radius:0 4px 4px 0}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 4px 4px 0}
+.track .tick{position:absolute;top:0;bottom:0;width:1px;background:#fff}
+.rank .val{font-size:18px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.rank .n{font-size:13px;color:var(--ink2);text-align:right}
+.rank .empty{font-size:13px;color:var(--ink2)}
+.axis{display:grid;grid-template-columns:minmax(150px,240px) 1fr 56px 56px;gap:12px;font-size:12px;color:var(--ink2);margin-top:6px}
+.axis .ax{display:flex;justify-content:space-between}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.pc .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pc h3{font-size:19px;margin:0}
+.pc .grp{font-size:12px;color:var(--ink2)}
+.pc .cnt{font-size:13px;color:var(--ink2);white-space:nowrap}
+.mrow{display:grid;grid-template-columns:72px 1fr 40px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.mrow .mt{height:12px;background:#f1f2f4;border-radius:0 3px 3px 0;position:relative}
+.mrow .mt i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 3px 3px 0}
+.mrow b{text-align:right;font-variant-numeric:tabular-nums}
+.sub2{font-size:13px;font-weight:700;color:var(--ink2);margin:14px 0 4px;letter-spacing:.04em}
+.orow{display:grid;grid-template-columns:1fr 70px 88px;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.orow .mt{height:12px;background:#f1f2f4;border-radius:0 3px 3px 0;position:relative}
+.orow .mt i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 3px 3px 0}
+.orow span.c{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+.cmts{max-height:220px;overflow:auto;margin-top:4px;border-top:1px solid var(--line)}
+.cm{font-size:14px;padding:8px 0;border-bottom:1px solid #f0f1f3}
+.cm .nm{font-weight:700;margin-right:6px}
+.cm .sc{color:var(--ink2);font-size:12px;margin-left:6px}
+.none{font-size:13px;color:var(--ink2);padding:6px 0}
+.dmsg{padding:40px;text-align:center;color:var(--ink2)}
+@media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.rank,.axis{grid-template-columns:110px 1fr 40px 40px}.cards{grid-template-columns:1fr}}
+
+/* ---------- QR cards ---------- */
+body.qr{background:#e9eaee;font-size:16px}
+.qhelp{max-width:900px;margin:20px auto;background:#fff;border-radius:14px;padding:18px 22px;line-height:1.6}
+.qhelp code{background:#f1f2f4;padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
+.qcards{display:flex;flex-direction:column;align-items:center;gap:20px;padding-bottom:40px}
+.qc{width:210mm;height:148mm;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10mm 12mm;position:relative;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.qc .qtag{font-size:18px;font-weight:700;letter-spacing:.1em;padding:4px 16px;border-radius:99px;background:var(--dark);color:#fff}
+.qc .qtag.c{background:var(--gold);color:var(--dark)}
+.qc .qn{font-size:46px;font-weight:800;margin:8px 0 0;line-height:1.1}
+.qc .qs{font-size:22px;color:var(--ink2);margin-bottom:6mm}
+.qc .qimg{width:62mm;height:62mm}
+.qc .qimg svg{width:62mm;height:62mm;display:block}
+.qc .qt{font-size:22px;font-weight:700;margin-top:5mm}
+.qc .qf{position:absolute;bottom:6mm;left:0;right:0;font-size:12px;color:#8a8f99;letter-spacing:.08em}
+@media print{
+  @page{size:A4 portrait;margin:0}
+  body.qr{background:#fff}
+  .qhelp{display:none}
+  .qcards{gap:0;padding:0}
+  .qc{box-shadow:none;height:148.5mm;page-break-inside:avoid;break-inside:avoid;border-bottom:1px dashed #ccc}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+// ===== GitHub Pages 設定 =====
+// 把 Google Apps Script 部署後的網址（…/exec）貼在下面；留空則為預覽模式（不會送出資料）
+const API_URL = '';
+const BOOT = (() => {
+  const q = new URLSearchParams(location.search);
+  const key = q.get('key') || '';
+  let page = q.get('page') || 'form';
+  if (!['dash','qr'].includes(page) || !key) page = 'form';
+  return {page, key, code: (q.get('p') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12), base: location.origin + location.pathname};
+})();
+
+/* ================= 設定：產品與題目 ================= */
+const PRODUCTS = [
+  {code:'Ti2S',  cat:'sample',  group:'Aeria i2S',   name:'Aeria Ti2S',  sub:'跑步機'},
+  {code:'ETi2S', cat:'sample',  group:'Aeria i2S',   name:'Aeria ETi2S', sub:'橢圓機'},
+  {code:'UBi2S', cat:'sample',  group:'Aeria i2S',   name:'Aeria UBi2S', sub:'直立式健身車'},
+  {code:'RBi2S', cat:'sample',  group:'Aeria i2S',   name:'Aeria RBi2S', sub:'臥式健身車'},
+  {code:'Ti3',   cat:'sample',  group:'Aeria i3',    name:'Aeria Ti3',   sub:'跑步機'},
+  {code:'DD02',  cat:'sample',  group:'Dezign Dual', name:'Dual DD-02',  sub:'腿伸展 / 腿彎舉'},
+  {code:'DD03',  cat:'sample',  group:'Dezign Dual', name:'Dual DD-03',  sub:'腹肌 / 背部伸展'},
+  {code:'DD04',  cat:'sample',  group:'Dezign Dual', name:'Dual DD-04',  sub:'滑輪下拉 / 坐姿划船'},
+  {code:'MH',    cat:'sample',  group:'Multihub',    name:'Multihub 3-in-1', sub:'三合一多功能訓練站'},
+  {code:'STx',   cat:'sample',  group:'STx',         name:'STx',         sub:'平板履帶跑步機（三種模式）'},
+  {code:'E3',    cat:'concept', group:'e3 console',  name:'e3 Console',  sub:'外觀設計 + AI 概念',
+    options:['外觀設計','AI 跑步教練','22" / 27" 觸控大螢幕','無線充電','IntenzaCast 投放','擴充 App']},
+  {code:'DAP',   cat:'concept', group:'DAP+',        name:'DAP+',        sub:'雙側可調滑輪 + 可調斜躺椅',
+    options:['4:1 / 2:1 比例切換','Landmine 選配','與 SBR+ 共用模組','可調斜躺椅']},
+  {code:'SBR',   cat:'concept', group:'SBR+',        name:'SBR+',        sub:'Smith / Half Rack / Power Rack',
+    options:['自動回位 J-hook','輕起始 Smith（≤4.5 kg）','編號立柱、6 cm 孔距','Smith / Half / Power 完整系列']}
+];
+const NONE_OPT = '以上都沒有';
+const QSETS = {
+  sample: {label:'樣機體驗', rates:[
+    {id:'q1', title:'整體來說，你喜歡這台嗎？', short:'整體'},
+    {id:'q2', title:'操作和使用手感好嗎？', hint:'好上手、順暢、舒適', short:'手感'},
+    {id:'q3', title:'外觀和質感如何？', short:'外觀'},
+    {id:'q4', title:'你有信心把它賣給客戶嗎？', short:'銷售信心'}]},
+  concept: {label:'概念設計', rates:[
+    {id:'q1', title:'你喜歡這個概念嗎？', short:'喜歡'},
+    {id:'q2', title:'你的客戶需要這個嗎？', short:'需求'},
+    {id:'q3', title:'跟競品比，它有優勢嗎？', short:'優勢'}]}
+};
+const LABELS = ['', '非常差 😣','很差 😣','差 🙁','不太好 🙁','普通 😐','還可以 😐','不錯 🙂','好 😀','很好 🤩','非常好 🤩'];
+
+/* ================= 共用小工具 ================= */
+const GAS = (typeof google !== 'undefined' && !!google.script);
+const API = (typeof API_URL === 'string' && /^https:\/\/script\.google\.com\//.test(API_URL)) ? API_URL : '';
+const DEMO = !GAS && !API;
+function apiSubmit(payload, ok, fail){
+  if (GAS) return google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submit(payload);
+  fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)})
+    .then(r => r.json()).then(j => j && j.ok ? ok(j) : fail(new Error(j && j.error || '伺服器錯誤'))).catch(fail);
+}
+function apiResults(key, ok, fail){
+  if (GAS) return google.script.run.withSuccessHandler(ok).withFailureHandler(fail).getResults(key);
+  fetch(API + '?api=results&key=' + encodeURIComponent(key))
+    .then(r => r.json()).then(j => j && j.ok ? ok(j.rows) : fail(new Error(j && j.error || '伺服器錯誤'))).catch(fail);
+}
+const $app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byCode = c => PRODUCTS.find(p => p.code.toLowerCase() === String(c || '').toLowerCase());
+function lsGet(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }
+function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15.1,8.6 22,9.3 16.8,14.2 18.2,21.2 12,17.6 5.8,21.2 7.2,14.2 2,9.3 8.9,8.6"/></svg>';
+
+/* ================= 填寫頁 ================= */
+const F = {product:null, step:0, ans:{}, opts:[], comment:'', sending:false, error:'', editingName:false, timer:null};
+
+function device(){
+  let d = lsGet('fb_dev', '');
+  if (!d){ d = Math.random().toString(36).slice(2, 10); lsSet('fb_dev', d); }
+  return d;
+}
+function steps(p){
+  const s = QSETS[p.cat].rates.map(r => Object.assign({type:'rate'}, r));
+  if (p.cat === 'concept') s.push({type:'opts'});
+  s.push({type:'comment'});
+  return s;
+}
+function header(p){
+  const name = lsGet('fb_name', '');
+  return `${DEMO ? '<div class="demo">預覽模式：資料只存在這支手機，不會送出</div>' : ''}
+  <div class="brand">INTENZA · 2027 新品體驗回饋</div>
+  <div class="pcard"><span class="tag">${esc(QSETS[p.cat].label)}</span><h1>${esc(p.name)}</h1><div class="sub">${esc(p.sub)}</div></div>
+  ${name && !F.editingName ? `<div class="who"><span>填寫人：<b>${esc(name)}</b></span><button class="link" data-act="rename">不是我</button></div>` : ''}`;
+}
+
+function renderForm(){
+  clearTimeout(F.timer);
+  const p = F.product;
+  if (!p) return renderLanding();
+  const name = lsGet('fb_name', '');
+  if (!name || F.editingName) return renderName(p);
+  if (F.step === 'done') return renderDone(p);
+  const st = steps(p), cur = st[F.step], total = st.length, n = F.step + 1;
+  let body = `<div class="prog">第 ${n} 題 / 共 ${total} 題</div><div class="pbar"><i style="width:${Math.round(F.step / total * 100)}%"></i></div>`;
+
+  if (cur.type === 'rate'){
+    const v = F.ans[cur.id] || 0;
+    let stars = '';
+    for (let i = 1; i <= 10; i++) stars += `<button class="star${i <= v ? ' on' : ''}" data-star="${i}" aria-label="${i} 分">${STAR}<span>${i}</span></button>`;
+    body += `<h2 class="qtitle">${esc(cur.title)}</h2>${cur.hint ? `<p class="hint">${esc(cur.hint)}</p>` : ''}
+      <div class="stars">${stars}</div>
+      <div class="scale"><span>1 = 非常差</span><span>10 = 非常好</span></div>
+      <div class="readout">${v ? `<b>${v}</b> / 10<em>${LABELS[v]}</em>` : '請點星星評分'}</div>
+      <div class="nav">${F.step > 0 ? '<button class="btn sec" data-act="back">‹ 上一題</button>' : ''}<button class="btn pri" data-act="next" ${v ? '' : 'disabled'}>下一題 ›</button></div>`;
+  } else if (cur.type === 'opts'){
+    const all = p.options.concat([NONE_OPT]);
+    body += `<h2 class="qtitle">最打動你的是哪一點？</h2><p class="hint">可以選很多個</p><div class="chips">` +
+      all.map((o, i) => `<button class="chip${F.opts.includes(o) ? ' on' : ''}" data-opt="${i}"><span class="box">${F.opts.includes(o) ? '✓' : ''}</span>${esc(o)}</button>`).join('') +
+      `</div><div class="nav"><button class="btn sec" data-act="back">‹ 上一題</button><button class="btn pri" data-act="next" ${F.opts.length ? '' : 'disabled'}>下一題 ›</button></div>`;
+  } else {
+    body += `<h2 class="qtitle">有什麼建議嗎？</h2><p class="hint">一句話就好，也可以不填</p>
+      <textarea id="cmt" maxlength="500" placeholder="例如：扶手可以再長一點">${esc(F.comment)}</textarea>
+      <div class="tip">🎤 不想打字？按手機鍵盤上的麥克風，用說的就可以</div>
+      ${F.error ? `<div class="err">${esc(F.error)}</div>` : ''}
+      <div class="nav"><button class="btn sec" data-act="back">‹ 上一題</button><button class="btn go" data-act="submit" ${F.sending ? 'disabled' : ''}>${F.sending ? '送出中…' : '送出 ✓'}</button></div>`;
+  }
+  $app.innerHTML = `<div class="wrap">${header(p)}${body}</div>`;
+}
+
+function renderName(p){
+  const name = lsGet('fb_name', '');
+  $app.innerHTML = `<div class="wrap">${header(p)}
+    <h2 class="qtitle">請輸入你的姓名</h2><p class="hint">只要輸入一次，下一台會自動記住</p>
+    <input type="text" id="nm" maxlength="40" autocomplete="name" value="${esc(name)}" placeholder="例如：王大明">
+    <div class="nav"><button class="btn pri" data-act="savename">開始 ›</button></div></div>`;
+  const el = document.getElementById('nm');
+  el.addEventListener('keydown', e => { if (e.key === 'Enter') saveName(); });
+}
+function saveName(){
+  const v = (document.getElementById('nm').value || '').trim();
+  if (!v){ document.getElementById('nm').focus(); return; }
+  lsSet('fb_name', v.slice(0, 40)); F.editingName = false; renderForm();
+}
+
+function renderDone(p){
+  const done = lsGet('fb_done', []);
+  const same = PRODUCTS.filter(x => x.cat === p.cat);
+  const cnt = same.filter(x => done.includes(x.code)).length;
+  $app.innerHTML = `<div class="wrap">${DEMO ? '<div class="demo">預覽模式：資料只存在這支手機，不會送出</div>' : ''}
+    <div class="done"><div class="big">✅</div><h2>已送出，謝謝！</h2>
+    <p>${esc(p.name)} 的回饋已收到</p>
+    <p style="margin-top:14px">${p.cat === 'sample' ? '請前往下一台，再掃一次 QR code' : '請等候下一個概念介紹'}</p>
+    <p style="font-size:17px;margin-top:18px">${esc(QSETS[p.cat].label)}完成 <b>${cnt} / ${same.length}</b></p>
+    <div class="donelist">${same.map(x => `<span class="dl${done.includes(x.code) ? ' ok' : ''}">${done.includes(x.code) ? '✓ ' : ''}${esc(x.name.replace('Aeria ', ''))}</span>`).join('')}</div>
+    <button class="link" data-act="redo">填錯了？重新填這台</button></div></div>`;
+}
+
+function renderLanding(){
+  const done = lsGet('fb_done', []);
+  const sec = cat => `<h3>${esc(QSETS[cat].label)}</h3>` + PRODUCTS.filter(p => p.cat === cat).map(p =>
+    `<button class="item" data-go="${p.code}"><span>${esc(p.name)}<small>${esc(p.sub)}</small></span>${done.includes(p.code) ? '<span class="ck">✓ 已填</span>' : '<span>›</span>'}</button>`).join('');
+  $app.innerHTML = `<div class="wrap">${DEMO ? '<div class="demo">預覽模式</div>' : ''}<div class="brand">INTENZA · 2027 新品體驗回饋</div>
+    <h2 class="qtitle" style="margin-top:10px">請選擇要評分的產品</h2><p class="hint">或直接用相機掃機台上的 QR code</p>
+    <div class="list">${sec('sample')}${sec('concept')}</div></div>`;
+}
+
+function startProduct(p){
+  F.product = p; F.step = 0; F.ans = {}; F.opts = []; F.comment = ''; F.error = ''; F.sending = false;
+  renderForm(); window.scrollTo(0, 0);
+}
+
+function doSubmit(){
+  const p = F.product;
+  const t = document.getElementById('cmt'); if (t) F.comment = t.value;
+  const payload = {name: lsGet('fb_name', ''), code: p.code, product: p.name, cat: p.cat,
+    q1: F.ans.q1 || '', q2: F.ans.q2 || '', q3: F.ans.q3 || '', q4: F.ans.q4 || '',
+    opts: F.opts.join('、'), comment: F.comment, device: device()};
+  F.sending = true; F.error = ''; renderForm();
+  const ok = () => {
+    const done = lsGet('fb_done', []); if (!done.includes(p.code)) done.push(p.code); lsSet('fb_done', done);
+    F.sending = false; F.step = 'done'; renderForm(); window.scrollTo(0, 0);
+  };
+  const fail = err => { F.sending = false; F.error = '送出失敗，請檢查網路後再按一次「送出」。' + (err && err.message ? '（' + err.message + '）' : ''); renderForm(); };
+  if (DEMO){
+    const rows = lsGet('fb_demo_rows', []); rows.push(Object.assign({t: Date.now()}, payload)); lsSet('fb_demo_rows', rows);
+    setTimeout(ok, 500);
+  } else {
+    apiSubmit(payload, ok, fail);
+  }
+}
+
+function formClick(e){
+  const b = e.target.closest('button'); if (!b) return;
+  const p = F.product;
+  if (b.dataset.go){ const q = byCode(b.dataset.go); if (q) startProduct(q); return; }
+  if (b.dataset.star){
+    const cur = steps(p)[F.step]; const first = !F.ans[cur.id];
+    F.ans[cur.id] = +b.dataset.star; renderForm();
+    if (first) F.timer = setTimeout(() => { F.step++; renderForm(); }, 550);
+    return;
+  }
+  if (b.dataset.opt){
+    const all = p.options.concat([NONE_OPT]); const o = all[+b.dataset.opt];
+    if (o === NONE_OPT) F.opts = F.opts.includes(o) ? [] : [o];
+    else { F.opts = F.opts.filter(x => x !== NONE_OPT); F.opts = F.opts.includes(o) ? F.opts.filter(x => x !== o) : F.opts.concat([o]); }
+    renderForm(); return;
+  }
+  const t = document.getElementById('cmt'); if (t) F.comment = t.value;
+  switch (b.dataset.act){
+    case 'next': F.step++; renderForm(); window.scrollTo(0, 0); break;
+    case 'back': F.step = Math.max(0, F.step - 1); renderForm(); break;
+    case 'submit': if (!F.sending) doSubmit(); break;
+    case 'rename': F.editingName = true; renderForm(); break;
+    case 'savename': saveName(); break;
+    case 'redo': startProduct(p); break;
+  }
+}
+
+/* ================= 即時儀表板 ================= */
+const D = {cat:'sample', metric:'q1', rows:[], updated:null, error:'', timer:null};
+
+function mockRows(){
+  const names = ['王志明','陳美玲','林建宏','張淑芬','李俊傑','黃雅婷','吳國華','劉佩君','蔡宗翰','楊文雄','許家豪','鄭秀英','謝明德','洪怡君','郭志偉','曾麗華','邱正雄','廖淑惠','賴冠宇','周美惠','葉建志','蘇玉珍'];
+  const cm = ['扶手位置很好握','螢幕再亮一點會更好','客戶會喜歡這個顏色','座椅調整不太直覺','價格如果合理會很好賣','噪音比現款小很多','希望有更多顏色選擇','操作很順，長輩也會用','和競品比更有質感','起步有點重','',''];
+  let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const rows = []; const base = {Ti2S:8,ETi2S:7.5,UBi2S:7,RBi2S:7.8,Ti3:8.4,DD02:7.2,DD03:6.5,DD04:7.6,MH:6.9,STx:8.8,E3:8.1,DAP:7.4,SBR:8.6};
+  names.forEach((nm, i) => PRODUCTS.forEach(p => {
+    if (rnd() < 0.18) return;
+    const r = () => Math.max(1, Math.min(10, Math.round(base[p.code] + (rnd() - 0.5) * 4)));
+    const row = {t: Date.now() - Math.floor(rnd() * 3600e3), name: nm, code: p.code, product: p.name, cat: p.cat, q1: r(), q2: r(), q3: r(), q4: p.cat === 'sample' ? r() : null, opts: '', comment: cm[Math.floor(rnd() * cm.length)]};
+    if (p.options){ row.opts = p.options.filter(() => rnd() < 0.45).join('、') || NONE_OPT; }
+    rows.push(row);
+  }));
+  return rows.concat(lsGet('fb_demo_rows', []).map(r => Object.assign({}, r, {q1:+r.q1||null,q2:+r.q2||null,q3:+r.q3||null,q4:+r.q4||null})));
+}
+
+function loadDash(){
+  if (DEMO){ D.rows = mockRows(); D.updated = new Date(); D.error = ''; renderDash(); return; }
+  apiResults(BOOT.key,
+    r => { D.rows = r || []; D.updated = new Date(); D.error = ''; renderDash(); },
+    e => { D.error = '讀取失敗，稍後自動重試（' + (e && e.message || '') + '）'; renderDash(); });
+}
+
+function stats(){
+  // 同一人對同一產品重填 → 只算最後一次
+  const latest = {};
+  D.rows.forEach(r => { const k = r.name + '|' + r.code; if (!latest[k] || r.t >= latest[k].t) latest[k] = r; });
+  const rows = Object.values(latest);
+  const by = {};
+  PRODUCTS.forEach(p => by[p.code] = {p, n:0, sum:{q1:0,q2:0,q3:0,q4:0}, cnt:{q1:0,q2:0,q3:0,q4:0}, opts:{}, cmts:[]});
+  rows.forEach(r => {
+    const s = by[r.code] || Object.values(by).find(x => x.p.code.toLowerCase() === String(r.code).toLowerCase()); if (!s) return;
+    s.n++;
+    ['q1','q2','q3','q4'].forEach(q => { const v = r[q]; if (v != null && v !== '' && !isNaN(v)){ s.sum[q] += +v; s.cnt[q]++; } });
+    String(r.opts || '').split('、').filter(Boolean).forEach(o => s.opts[o] = (s.opts[o] || 0) + 1);
+    if (String(r.comment || '').trim()) s.cmts.push(r);
+  });
+  Object.values(by).forEach(s => { s.avg = {}; ['q1','q2','q3','q4'].forEach(q => s.avg[q] = s.cnt[q] ? s.sum[q] / s.cnt[q] : null); s.cmts.sort((a, b) => b.t - a.t); });
+  return {rows, by, people: new Set(rows.map(r => r.name)).size};
+}
+
+function renderDash(){
+  document.body.className = 'dash';
+  const S = stats(), qs = QSETS[D.cat], list = Object.values(S.by).filter(s => s.p.cat === D.cat);
+  if (!qs.rates.find(r => r.id === D.metric)) D.metric = 'q1';
+  const mLabel = qs.rates.find(r => r.id === D.metric).short;
+  const ranked = list.slice().sort((a, b) => (b.avg[D.metric] ?? -1) - (a.avg[D.metric] ?? -1));
+  const nS = S.rows.filter(r => r.cat === 'sample').length, nC = S.rows.filter(r => r.cat === 'concept').length;
+  const f1 = v => v == null ? '–' : v.toFixed(1);
+
+  const rank = ranked.map(s => {
+    const v = s.avg[D.metric];
+    const tip = `${s.p.name}｜${mLabel} 平均 ${f1(v)}／10｜${s.n} 人回覆`;
+    return `<div class="lbl">${esc(s.p.name)}<small>${esc(s.p.sub)}</small></div>
+      ${v == null ? '<div class="empty">尚無回覆</div>' : `<div class="track" title="${esc(tip)}"><div class="fill" style="width:${v * 10}%"></div>${[2,4,6,8].map(t => `<i class="tick" style="left:${t * 10}%"></i>`).join('')}</div>`}
+      <div class="val">${f1(v)}</div><div class="n">${s.n} 人</div>`;
+  }).join('');
+
+  const cards = list.map(s => {
+    const metrics = qs.rates.map(r => `<div class="mrow" title="${esc(s.p.name + '｜' + r.short + ' 平均 ' + f1(s.avg[r.id]))}"><span>${esc(r.short)}</span><div class="mt"><i style="width:${(s.avg[r.id] || 0) * 10}%"></i></div><b>${f1(s.avg[r.id])}</b></div>`).join('');
+    let opts = '';
+    if (s.p.options){
+      const all = s.p.options.concat([NONE_OPT]).map(o => [o, s.opts[o] || 0]).sort((a, b) => b[1] - a[1]);
+      opts = `<div class="sub2">最打動的點（可複選）</div>` + all.map(([o, c]) => {
+        const pct = s.n ? Math.round(c / s.n * 100) : 0;
+        return `<div class="orow" title="${esc(o + '｜' + c + ' 票，' + pct + '%')}"><span>${esc(o)}</span><div class="mt"><i style="width:${pct}%"></i></div><span class="c">${c} 票 ${pct}%</span></div>`;
+      }).join('');
+    }
+    const cm = s.cmts.length ? `<div class="cmts">${s.cmts.map(r => `<div class="cm"><span class="nm">${esc(r.name)}</span>${esc(r.comment)}<span class="sc">整體 ${esc(r.q1 ?? '–')}</span></div>`).join('')}</div>` : '<div class="none">尚無文字建議</div>';
+    return `<div class="pc"><div class="top"><div><div class="grp">${esc(s.p.group)}</div><h3>${esc(s.p.name)}</h3></div><span class="cnt">${s.n} 人回覆</span></div>
+      ${metrics}${opts}<div class="sub2">文字建議（${s.cmts.length}）</div>${cm}</div>`;
+  }).join('');
+
+  $app.innerHTML = `<div class="dwrap">
+    ${DEMO ? '<div class="demo">預覽：以下為示範資料，正式上線後會顯示真實回覆</div>' : ''}
+    <div class="dhead"><div><div class="brand">INTENZA · 2027 新品體驗回饋</div><h1>即時結果</h1></div>
+      <div class="upd"><span class="dot"></span>每 15 秒自動更新 · 最後更新 ${D.updated ? D.updated.toLocaleTimeString('zh-TW', {hour12:false}) : '–'}</div></div>
+    ${D.error ? `<div class="err">${esc(D.error)}</div>` : ''}
+    <div class="kpis">
+      <div class="kpi"><div class="k">參與人數</div><div class="v">${S.people}</div></div>
+      <div class="kpi"><div class="k">總回覆數</div><div class="v">${S.rows.length}</div></div>
+      <div class="kpi"><div class="k">樣機回覆</div><div class="v">${nS}</div></div>
+      <div class="kpi"><div class="k">概念回覆</div><div class="v">${nC}</div></div>
+    </div>
+    <div class="controls">
+      <div class="seg">${['sample','concept'].map(c => `<button class="${D.cat === c ? 'on' : ''}" data-cat="${c}">${QSETS[c].label}</button>`).join('')}</div>
+      <div class="seg">${qs.rates.map(r => `<button class="${D.metric === r.id ? 'on' : ''}" data-metric="${r.id}">${esc(r.short)}</button>`).join('')}</div>
+    </div>
+    <div class="panel"><h2>${esc(qs.label)}排名 · ${esc(mLabel)}</h2><p class="note">平均分數（1–10 顆星）；同一人重填同一產品時只算最後一次</p>
+      <div class="rank">${rank}</div>
+      <div class="axis"><span></span><div class="ax"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div><span></span><span></span></div>
+    </div>
+    <div class="cards">${cards}</div>
+  </div>`;
+}
+
+function dashClick(e){
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.cat){ D.cat = b.dataset.cat; D.metric = 'q1'; renderDash(); }
+  if (b.dataset.metric){ D.metric = b.dataset.metric; renderDash(); }
+}
+
+/* ================= QR 立牌列印頁 ================= */
+function renderQr(){
+  document.body.className = 'qr';
+  const base = BOOT.base || 'https://script.google.com/macros/s/（你的部署ID）/exec';
+  const dashUrl = base + '?page=dash&key=' + encodeURIComponent(BOOT.key || '');
+  $app.innerHTML = `<div class="qhelp"><b>QR 立牌列印頁</b>：每張為 A5（一張 A4 印 2 張，沿虛線裁切）。按 <b>Ctrl/⌘ + P</b> 列印，邊界選「無」。<br>
+    即時儀表板（主持人用，請勿外流）：<br><code>${esc(dashUrl)}</code></div>
+    <div class="qcards">${PRODUCTS.map(p => `<div class="qc"><span class="qtag${p.cat === 'concept' ? ' c' : ''}">${esc(QSETS[p.cat].label)}</span>
+      <div class="qn">${esc(p.name)}</div><div class="qs">${esc(p.sub)}</div>
+      <div class="qimg" id="qr-${p.code}"></div>
+      <div class="qt">📱 打開相機掃描 · 約 60 秒完成</div>
+      <div class="qf">INTENZA · 2027 新品體驗 · 內部使用</div></div>`).join('')}</div>`;
+  PRODUCTS.forEach(p => {
+    const q = qrcode(0, 'M'); q.addData(base + '?p=' + p.code); q.make();
+    document.getElementById('qr-' + p.code).innerHTML = q.createSvgTag({cellSize: 8, margin: 0, scalable: true});
+  });
+}
+
+/* ================= 啟動 ================= */
+(function init(){
+  const page = BOOT.page || 'form';
+  if (page === 'dash'){
+    $app.addEventListener('click', dashClick);
+    $app.innerHTML = '<div class="dmsg">載入中…</div>';
+    loadDash(); D.timer = setInterval(loadDash, 15000);
+  } else if (page === 'qr'){
+    renderQr();
+  } else {
+    $app.addEventListener('click', formClick);
+    F.product = byCode(BOOT.code) || null;
+    renderForm();
+  }
+})();
+</script>
+</body>
+</html>
