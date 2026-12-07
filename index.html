@@ -63,6 +63,13 @@ textarea:focus,input:focus{outline:none;border-color:var(--dark)}
 .item .ck{color:var(--ok);font-weight:700;font-size:16px;white-space:nowrap}
 .demo{background:#fff4e5;color:var(--warn);font-size:14px;text-align:center;padding:6px;border-radius:10px;margin-bottom:8px}
 
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lang{flex:none;font-size:16px;font-weight:700;padding:6px 14px;border-radius:99px;border:2px solid var(--dark);background:#fff;color:var(--dark);cursor:pointer;min-height:40px}
+.dright{display:flex;gap:12px;align-items:center}
+.qc .qse{font-size:18px}
+.qc .qte{font-size:16px;color:var(--ink2);margin-top:2px}
+
 /* ---------- Dashboard ---------- */
 body.dash{font-size:16px;background:#f3f4f6}
 .dwrap{max-width:1280px;margin:0 auto;padding:20px 24px 48px}
@@ -123,11 +130,11 @@ body.qr{background:#e9eaee;font-size:16px}
 .qc{width:210mm;height:148mm;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10mm 12mm;position:relative;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .qc .qtag{font-size:18px;font-weight:700;letter-spacing:.1em;padding:4px 16px;border-radius:99px;background:var(--dark);color:#fff}
 .qc .qtag.c{background:var(--gold);color:var(--dark)}
-.qc .qn{font-size:46px;font-weight:800;margin:8px 0 0;line-height:1.1}
-.qc .qs{font-size:22px;color:var(--ink2);margin-bottom:6mm}
-.qc .qimg{width:62mm;height:62mm}
-.qc .qimg svg{width:62mm;height:62mm;display:block}
-.qc .qt{font-size:22px;font-weight:700;margin-top:5mm}
+.qc .qn{font-size:44px;font-weight:800;margin:8px 0 0;line-height:1.1}
+.qc .qs{font-size:22px;color:var(--ink2);margin-bottom:4mm;line-height:1.25}
+.qc .qimg{width:58mm;height:58mm}
+.qc .qimg svg{width:58mm;height:58mm;display:block}
+.qc .qt{font-size:21px;font-weight:700;margin-top:4mm}
 .qc .qf{position:absolute;bottom:6mm;left:0;right:0;font-size:12px;color:#8a8f99;letter-spacing:.08em}
 @media print{
   @page{size:A4 portrait;margin:0}
@@ -153,38 +160,88 @@ const BOOT = (() => {
   return {page, key, code: (q.get('p') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12), base: location.origin + location.pathname};
 })();
 
-/* ================= 設定：產品與題目 ================= */
+/* ================= 設定：產品與題目（中 / 英） ================= */
 const PRODUCTS = [
-  {code:'Ti2S',  cat:'sample',  group:'Aeria i2S',   name:'Aeria Ti2S',  sub:'跑步機'},
-  {code:'ETi2S', cat:'sample',  group:'Aeria i2S',   name:'Aeria ETi2S', sub:'橢圓機'},
-  {code:'UBi2S', cat:'sample',  group:'Aeria i2S',   name:'Aeria UBi2S', sub:'直立式健身車'},
-  {code:'RBi2S', cat:'sample',  group:'Aeria i2S',   name:'Aeria RBi2S', sub:'臥式健身車'},
-  {code:'Ti3',   cat:'sample',  group:'Aeria i3',    name:'Aeria Ti3',   sub:'跑步機'},
-  {code:'DD02',  cat:'sample',  group:'Dezign Dual', name:'Dual DD-02',  sub:'腿伸展 / 腿彎舉'},
-  {code:'DD03',  cat:'sample',  group:'Dezign Dual', name:'Dual DD-03',  sub:'腹肌 / 背部伸展'},
-  {code:'DD04',  cat:'sample',  group:'Dezign Dual', name:'Dual DD-04',  sub:'滑輪下拉 / 坐姿划船'},
-  {code:'MH',    cat:'sample',  group:'Multihub',    name:'Multihub 3-in-1', sub:'三合一多功能訓練站'},
-  {code:'STx',   cat:'sample',  group:'STx',         name:'STx',         sub:'平板履帶跑步機（三種模式）'},
-  {code:'E3',    cat:'concept', group:'e3 console',  name:'e3 Console',  sub:'外觀設計 + AI 概念',
-    options:['外觀設計','AI 跑步教練','22" / 27" 觸控大螢幕','無線充電','IntenzaCast 投放','擴充 App']},
-  {code:'DAP',   cat:'concept', group:'DAP+',        name:'DAP+',        sub:'雙側可調滑輪 + 可調斜躺椅',
-    options:['4:1 / 2:1 比例切換','Landmine 選配','與 SBR+ 共用模組','可調斜躺椅']},
-  {code:'SBR',   cat:'concept', group:'SBR+',        name:'SBR+',        sub:'Smith / Half Rack / Power Rack',
-    options:['自動回位 J-hook','輕起始 Smith（≤4.5 kg）','編號立柱、6 cm 孔距','Smith / Half / Power 完整系列']}
+  {code:'Ti2S',  cat:'sample',  group:'Aeria i2S',   name:'Aeria Ti2S',  sub:'跑步機', sub_en:'Treadmill'},
+  {code:'ETi2S', cat:'sample',  group:'Aeria i2S',   name:'Aeria ETi2S', sub:'橢圓機', sub_en:'Elliptical'},
+  {code:'UBi2S', cat:'sample',  group:'Aeria i2S',   name:'Aeria UBi2S', sub:'直立式健身車', sub_en:'Upright bike'},
+  {code:'RBi2S', cat:'sample',  group:'Aeria i2S',   name:'Aeria RBi2S', sub:'臥式健身車', sub_en:'Recumbent bike'},
+  {code:'Ti3',   cat:'sample',  group:'Aeria i3',    name:'Aeria Ti3',   sub:'跑步機', sub_en:'Treadmill'},
+  {code:'DD02',  cat:'sample',  group:'Dezign Dual', name:'Dual DD-02',  sub:'腿伸展 / 腿彎舉', sub_en:'Leg extension / Leg curl'},
+  {code:'DD03',  cat:'sample',  group:'Dezign Dual', name:'Dual DD-03',  sub:'腹肌 / 背部伸展', sub_en:'Abdominal / Back extension'},
+  {code:'DD04',  cat:'sample',  group:'Dezign Dual', name:'Dual DD-04',  sub:'滑輪下拉 / 坐姿划船', sub_en:'Lat pulldown / Seated row'},
+  {code:'MH',    cat:'sample',  group:'Multihub',    name:'Multihub 3-in-1', sub:'三合一多功能訓練站', sub_en:'3-in-1 multi-station'},
+  {code:'STx',   cat:'sample',  group:'STx',         name:'STx',         sub:'平板履帶跑步機（三種模式）', sub_en:'Slat treadmill (3 modes)'},
+  {code:'E3',    cat:'concept', group:'e3 console',  name:'e3 Console',  sub:'外觀設計 + AI 概念', sub_en:'Design + AI concept',
+    options:['外觀設計','AI 跑步教練','22" / 27" 觸控大螢幕','無線充電','IntenzaCast 投放','擴充 App'],
+    options_en:['Exterior design','AI running coach','22" / 27" touchscreen','Wireless charging','IntenzaCast','Add-on apps']},
+  {code:'DAP',   cat:'concept', group:'DAP+',        name:'DAP+',        sub:'雙側可調滑輪 + 可調斜躺椅', sub_en:'Dual adjustable pulley + incline bench',
+    options:['4:1 / 2:1 比例切換','Landmine 選配','與 SBR+ 共用模組','可調斜躺椅'],
+    options_en:['4:1 / 2:1 ratio switch','Optional landmine','Shares modules with SBR+','Adjustable incline bench']},
+  {code:'SBR',   cat:'concept', group:'SBR+',        name:'SBR+',        sub:'Smith / Half Rack / Power Rack', sub_en:'Smith / Half Rack / Power Rack',
+    options:['自動回位 J-hook','輕起始 Smith（≤4.5 kg）','編號立柱、6 cm 孔距','Smith / Half / Power 完整系列'],
+    options_en:['Auto-retracting J-hooks','Light-start Smith (≤4.5 kg)','Numbered uprights, 6 cm spacing','Full Smith / Half / Power range']}
 ];
-const NONE_OPT = '以上都沒有';
+const NONE_OPT = '以上都沒有', NONE_OPT_EN = 'None of these';
 const QSETS = {
-  sample: {label:'樣機體驗', rates:[
-    {id:'q1', title:'整體來說，你喜歡這台嗎？', short:'整體'},
-    {id:'q2', title:'操作和使用手感好嗎？', hint:'好上手、順暢、舒適', short:'手感'},
-    {id:'q3', title:'外觀和質感如何？', short:'外觀'},
-    {id:'q4', title:'你有信心把它賣給客戶嗎？', short:'銷售信心'}]},
-  concept: {label:'概念設計', rates:[
-    {id:'q1', title:'你喜歡這個概念嗎？', short:'喜歡'},
-    {id:'q2', title:'你的客戶需要這個嗎？', short:'需求'},
-    {id:'q3', title:'跟競品比，它有優勢嗎？', short:'優勢'}]}
+  sample: {label:'樣機體驗', label_en:'Hands-on sample', rates:[
+    {id:'q1', title:'整體來說，你喜歡這台嗎？', title_en:'Overall, how much do you like it?', short:'整體', short_en:'Overall'},
+    {id:'q2', title:'操作和使用手感好嗎？', title_en:'How does it feel to use?', hint:'好上手、順暢、舒適', hint_en:'Easy to learn, smooth, comfortable', short:'手感', short_en:'Feel'},
+    {id:'q3', title:'外觀和質感如何？', title_en:'How do the look and finish rate?', short:'外觀', short_en:'Look'},
+    {id:'q4', title:'你有信心把它賣給客戶嗎？', title_en:'How confident are you selling it to customers?', short:'銷售信心', short_en:'Sales confidence'}]},
+  concept: {label:'概念設計', label_en:'Concept design', rates:[
+    {id:'q1', title:'你喜歡這個概念嗎？', title_en:'How much do you like this concept?', short:'喜歡', short_en:'Appeal'},
+    {id:'q2', title:'你的客戶需要這個嗎？', title_en:'Do your customers need this?', short:'需求', short_en:'Need'},
+    {id:'q3', title:'跟競品比，它有優勢嗎？', title_en:'Does it beat the competition?', short:'優勢', short_en:'Advantage'}]}
 };
-const LABELS = ['', '非常差 😣','很差 😣','差 🙁','不太好 🙁','普通 😐','還可以 😐','不錯 🙂','好 😀','很好 🤩','非常好 🤩'];
+const LABELS = {
+  zh: ['', '非常差 😣','很差 😣','差 🙁','不太好 🙁','普通 😐','還可以 😐','不錯 🙂','好 😀','很好 🤩','非常好 🤩'],
+  en: ['', 'Terrible 😣','Very poor 😣','Poor 🙁','Below average 🙁','Average 😐','OK 😐','Good 🙂','Very good 😀','Great 🤩','Excellent 🤩']
+};
+const TXT = {
+  zh: {
+    brand:'INTENZA · 2027 新品體驗回饋', demo:'預覽模式：資料只存在這支手機，不會送出', demoShort:'預覽模式',
+    who:'填寫人：', notMe:'不是我', prog:(n, t) => `第 ${n} 題 / 共 ${t} 題`,
+    scaleLo:'1 = 非常差', scaleHi:'10 = 非常好', tapStars:'請點星星評分', back:'‹ 上一題', next:'下一題 ›',
+    optsTitle:'最打動你的是哪一點？', optsHint:'可以選很多個',
+    cmtTitle:'有什麼建議嗎？', cmtHint:'一句話就好，也可以不填', cmtPh:'例如：扶手可以再長一點',
+    mic:'🎤 不想打字？按手機鍵盤上的麥克風，用說的就可以', submit:'送出 ✓', sending:'送出中…',
+    err:'送出失敗，請檢查網路後再按一次「送出」。',
+    nameTitle:'請輸入你的姓名', nameHint:'只要輸入一次，下一台會自動記住', namePh:'例如：王大明', start:'開始 ›',
+    doneTitle:'已送出，謝謝！', doneGot:p => `${p} 的回饋已收到`,
+    doneNextS:'請前往下一台，再掃一次 QR code', doneNextC:'請等候下一個概念介紹',
+    doneCount:(l, c, n) => `${l}完成 <b>${c} / ${n}</b>`, redo:'填錯了？重新填這台',
+    landTitle:'請選擇要評分的產品', landHint:'或直接用相機掃機台上的 QR code', filled:'✓ 已填',
+    dTitle:'即時結果', dUpd:'每 15 秒自動更新 · 最後更新', dPeople:'參與人數', dTotal:'總回覆數', dS:'樣機回覆', dC:'概念回覆',
+    dRank:(l, m) => `${l}排名 · ${m}`, dNote:'平均分數（1–10 顆星）；同一人重填同一產品時只算最後一次',
+    dN:n => `${n} 人`, dNone:'尚無回覆', dResp:n => `${n} 人回覆`, dOpt:'最打動的點（可複選）',
+    dVotes:(c, p) => `${c} 票 ${p}%`, dCmt:n => `文字建議（${n}）`, dNoCmt:'尚無文字建議', dOverall:'整體',
+    dDemo:'預覽：以下為示範資料，正式上線後會顯示真實回覆', dLoading:'載入中…', dErr:'讀取失敗，稍後自動重試',
+    avgTip:(p, m, v, n) => `${p}｜${m} 平均 ${v}／10｜${n} 人回覆`,
+    qHelp:'<b>QR 立牌列印頁</b>：每張為 A5（一張 A4 印 2 張，沿虛線裁切）。按 <b>Ctrl/⌘ + P</b> 列印，邊界選「無」。<br>即時儀表板（主持人用，請勿外流）：'
+  },
+  en: {
+    brand:'INTENZA · 2027 NEW PRODUCT FEEDBACK', demo:'Preview mode: answers stay on this phone and are not sent', demoShort:'Preview mode',
+    who:'Name: ', notMe:'Not me', prog:(n, t) => `Question ${n} of ${t}`,
+    scaleLo:'1 = Terrible', scaleHi:'10 = Excellent', tapStars:'Tap a star to rate', back:'‹ Back', next:'Next ›',
+    optsTitle:'What appeals to you most?', optsHint:'Choose as many as you like',
+    cmtTitle:'Any suggestions?', cmtHint:'One sentence is enough, or leave it blank', cmtPh:'e.g. The handrails could be a bit longer',
+    mic:'🎤 Prefer not to type? Tap the microphone on your keyboard and speak', submit:'Submit ✓', sending:'Sending…',
+    err:'Could not send. Check your connection and tap Submit again.',
+    nameTitle:'Please enter your name', nameHint:'You only need to do this once. Your phone will remember it.', namePh:'e.g. David Wang', start:'Start ›',
+    doneTitle:'Sent. Thank you!', doneGot:p => `Your feedback on ${p} has been received`,
+    doneNextS:'Please go to the next machine and scan its QR code', doneNextC:'Please wait for the next concept',
+    doneCount:(l, c, n) => `${l}: <b>${c} of ${n}</b> done`, redo:'Made a mistake? Fill this one in again',
+    landTitle:'Choose a product to rate', landHint:'Or scan the QR code on the machine with your camera', filled:'✓ Done',
+    dTitle:'Live results', dUpd:'Refreshes every 15 s · Last updated', dPeople:'Participants', dTotal:'Responses', dS:'Sample responses', dC:'Concept responses',
+    dRank:(l, m) => `${l} ranking · ${m}`, dNote:'Average score (1–10 stars). If someone resubmits a product, only their latest answer counts.',
+    dN:n => `${n}`, dNone:'No responses yet', dResp:n => `${n} ${n === 1 ? 'response' : 'responses'}`, dOpt:'Most appealing (multi-select)',
+    dVotes:(c, p) => `${c} · ${p}%`, dCmt:n => `Comments (${n})`, dNoCmt:'No comments yet', dOverall:'Overall',
+    dDemo:'Preview: sample data shown. Real responses appear once the survey is live.', dLoading:'Loading…', dErr:'Could not load. Retrying shortly',
+    avgTip:(p, m, v, n) => `${p} | ${m} average ${v}/10 | ${n} responses`,
+    qHelp:'<b>QR card print page</b>: each card is A5 (two per A4 sheet; cut along the dashed line). Press <b>Ctrl/⌘ + P</b> and set margins to “None”.<br>Live dashboard (presenter only, keep private):'
+  }
+};
 
 /* ================= 共用小工具 ================= */
 const GAS = (typeof google !== 'undefined' && !!google.script);
@@ -193,12 +250,12 @@ const DEMO = !GAS && !API;
 function apiSubmit(payload, ok, fail){
   if (GAS) return google.script.run.withSuccessHandler(ok).withFailureHandler(fail).submit(payload);
   fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload)})
-    .then(r => r.json()).then(j => j && j.ok ? ok(j) : fail(new Error(j && j.error || '伺服器錯誤'))).catch(fail);
+    .then(r => r.json()).then(j => j && j.ok ? ok(j) : fail(new Error(j && j.error || 'server error'))).catch(fail);
 }
 function apiResults(key, ok, fail){
   if (GAS) return google.script.run.withSuccessHandler(ok).withFailureHandler(fail).getResults(key);
   fetch(API + '?api=results&key=' + encodeURIComponent(key))
-    .then(r => r.json()).then(j => j && j.ok ? ok(j.rows) : fail(new Error(j && j.error || '伺服器錯誤'))).catch(fail);
+    .then(r => r.json()).then(j => j && j.ok ? ok(j.rows) : fail(new Error(j && j.error || 'server error'))).catch(fail);
 }
 const $app = document.getElementById('app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -206,6 +263,14 @@ const byCode = c => PRODUCTS.find(p => p.code.toLowerCase() === String(c || '').
 function lsGet(k, d){ try{ const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }
 function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15.1,8.6 22,9.3 16.8,14.2 18.2,21.2 12,17.6 5.8,21.2 7.2,14.2 2,9.3 8.9,8.6"/></svg>';
+
+let LANG = (() => { const q = new URLSearchParams(location.search).get('lang'); return q === 'en' || q === 'zh' ? q : lsGet('fb_lang', 'zh') === 'en' ? 'en' : 'zh'; })();
+const T = () => TXT[LANG];
+const L = (o, k) => (LANG === 'en' && o[k + '_en']) ? o[k + '_en'] : o[k];           // 物件欄位依語言取值
+const optLabel = (p, zh) => { if (zh === NONE_OPT) return LANG === 'en' ? NONE_OPT_EN : NONE_OPT; const i = (p.options || []).indexOf(zh); return (LANG === 'en' && i >= 0 && p.options_en) ? p.options_en[i] : zh; };
+const langBtn = () => `<button class="lang" data-act="lang" aria-label="Switch language">${LANG === 'en' ? '中文' : 'EN'}</button>`;
+function setLang(l){ LANG = l; lsSet('fb_lang', l); document.documentElement.lang = l === 'en' ? 'en' : 'zh-Hant'; }
+document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-Hant';
 
 /* ================= 填寫頁 ================= */
 const F = {product:null, step:0, ans:{}, opts:[], comment:'', sending:false, error:'', editingName:false, timer:null};
@@ -221,12 +286,14 @@ function steps(p){
   s.push({type:'comment'});
   return s;
 }
+function topbar(){
+  return `${DEMO ? `<div class="demo">${esc(T().demo)}</div>` : ''}<div class="topbar"><div class="brand">${esc(T().brand)}</div>${langBtn()}</div>`;
+}
 function header(p){
   const name = lsGet('fb_name', '');
-  return `${DEMO ? '<div class="demo">預覽模式：資料只存在這支手機，不會送出</div>' : ''}
-  <div class="brand">INTENZA · 2027 新品體驗回饋</div>
-  <div class="pcard"><span class="tag">${esc(QSETS[p.cat].label)}</span><h1>${esc(p.name)}</h1><div class="sub">${esc(p.sub)}</div></div>
-  ${name && !F.editingName ? `<div class="who"><span>填寫人：<b>${esc(name)}</b></span><button class="link" data-act="rename">不是我</button></div>` : ''}`;
+  return `${topbar()}
+  <div class="pcard"><span class="tag">${esc(L(QSETS[p.cat], 'label'))}</span><h1>${esc(p.name)}</h1><div class="sub">${esc(L(p, 'sub'))}</div></div>
+  ${name && !F.editingName ? `<div class="who"><span>${esc(T().who)}<b>${esc(name)}</b></span><button class="link" data-act="rename">${esc(T().notMe)}</button></div>` : ''}`;
 }
 
 function renderForm(){
@@ -236,41 +303,42 @@ function renderForm(){
   const name = lsGet('fb_name', '');
   if (!name || F.editingName) return renderName(p);
   if (F.step === 'done') return renderDone(p);
-  const st = steps(p), cur = st[F.step], total = st.length, n = F.step + 1;
-  let body = `<div class="prog">第 ${n} 題 / 共 ${total} 題</div><div class="pbar"><i style="width:${Math.round(F.step / total * 100)}%"></i></div>`;
+  const st = steps(p), cur = st[F.step], total = st.length, n = F.step + 1, t = T();
+  let body = `<div class="prog">${esc(t.prog(n, total))}</div><div class="pbar"><i style="width:${Math.round(F.step / total * 100)}%"></i></div>`;
 
   if (cur.type === 'rate'){
     const v = F.ans[cur.id] || 0;
     let stars = '';
-    for (let i = 1; i <= 10; i++) stars += `<button class="star${i <= v ? ' on' : ''}" data-star="${i}" aria-label="${i} 分">${STAR}<span>${i}</span></button>`;
-    body += `<h2 class="qtitle">${esc(cur.title)}</h2>${cur.hint ? `<p class="hint">${esc(cur.hint)}</p>` : ''}
+    for (let i = 1; i <= 10; i++) stars += `<button class="star${i <= v ? ' on' : ''}" data-star="${i}" aria-label="${i}">${STAR}<span>${i}</span></button>`;
+    const hint = L(cur, 'hint');
+    body += `<h2 class="qtitle">${esc(L(cur, 'title'))}</h2>${hint ? `<p class="hint">${esc(hint)}</p>` : ''}
       <div class="stars">${stars}</div>
-      <div class="scale"><span>1 = 非常差</span><span>10 = 非常好</span></div>
-      <div class="readout">${v ? `<b>${v}</b> / 10<em>${LABELS[v]}</em>` : '請點星星評分'}</div>
-      <div class="nav">${F.step > 0 ? '<button class="btn sec" data-act="back">‹ 上一題</button>' : ''}<button class="btn pri" data-act="next" ${v ? '' : 'disabled'}>下一題 ›</button></div>`;
+      <div class="scale"><span>${esc(t.scaleLo)}</span><span>${esc(t.scaleHi)}</span></div>
+      <div class="readout">${v ? `<b>${v}</b> / 10<em>${esc(LABELS[LANG][v])}</em>` : esc(t.tapStars)}</div>
+      <div class="nav">${F.step > 0 ? `<button class="btn sec" data-act="back">${esc(t.back)}</button>` : ''}<button class="btn pri" data-act="next" ${v ? '' : 'disabled'}>${esc(t.next)}</button></div>`;
   } else if (cur.type === 'opts'){
     const all = p.options.concat([NONE_OPT]);
-    body += `<h2 class="qtitle">最打動你的是哪一點？</h2><p class="hint">可以選很多個</p><div class="chips">` +
-      all.map((o, i) => `<button class="chip${F.opts.includes(o) ? ' on' : ''}" data-opt="${i}"><span class="box">${F.opts.includes(o) ? '✓' : ''}</span>${esc(o)}</button>`).join('') +
-      `</div><div class="nav"><button class="btn sec" data-act="back">‹ 上一題</button><button class="btn pri" data-act="next" ${F.opts.length ? '' : 'disabled'}>下一題 ›</button></div>`;
+    body += `<h2 class="qtitle">${esc(t.optsTitle)}</h2><p class="hint">${esc(t.optsHint)}</p><div class="chips">` +
+      all.map((o, i) => `<button class="chip${F.opts.includes(o) ? ' on' : ''}" data-opt="${i}"><span class="box">${F.opts.includes(o) ? '✓' : ''}</span>${esc(optLabel(p, o))}</button>`).join('') +
+      `</div><div class="nav"><button class="btn sec" data-act="back">${esc(t.back)}</button><button class="btn pri" data-act="next" ${F.opts.length ? '' : 'disabled'}>${esc(t.next)}</button></div>`;
   } else {
-    body += `<h2 class="qtitle">有什麼建議嗎？</h2><p class="hint">一句話就好，也可以不填</p>
-      <textarea id="cmt" maxlength="500" placeholder="例如：扶手可以再長一點">${esc(F.comment)}</textarea>
-      <div class="tip">🎤 不想打字？按手機鍵盤上的麥克風，用說的就可以</div>
+    body += `<h2 class="qtitle">${esc(t.cmtTitle)}</h2><p class="hint">${esc(t.cmtHint)}</p>
+      <textarea id="cmt" maxlength="500" placeholder="${esc(t.cmtPh)}">${esc(F.comment)}</textarea>
+      <div class="tip">${esc(t.mic)}</div>
       ${F.error ? `<div class="err">${esc(F.error)}</div>` : ''}
-      <div class="nav"><button class="btn sec" data-act="back">‹ 上一題</button><button class="btn go" data-act="submit" ${F.sending ? 'disabled' : ''}>${F.sending ? '送出中…' : '送出 ✓'}</button></div>`;
+      <div class="nav"><button class="btn sec" data-act="back">${esc(t.back)}</button><button class="btn go" data-act="submit" ${F.sending ? 'disabled' : ''}>${esc(F.sending ? t.sending : t.submit)}</button></div>`;
   }
   $app.innerHTML = `<div class="wrap">${header(p)}${body}</div>`;
 }
 
 function renderName(p){
-  const name = lsGet('fb_name', '');
+  const name = lsGet('fb_name', ''), t = T();
+  const typed = document.getElementById('nm') ? document.getElementById('nm').value : name;
   $app.innerHTML = `<div class="wrap">${header(p)}
-    <h2 class="qtitle">請輸入你的姓名</h2><p class="hint">只要輸入一次，下一台會自動記住</p>
-    <input type="text" id="nm" maxlength="40" autocomplete="name" value="${esc(name)}" placeholder="例如：王大明">
-    <div class="nav"><button class="btn pri" data-act="savename">開始 ›</button></div></div>`;
-  const el = document.getElementById('nm');
-  el.addEventListener('keydown', e => { if (e.key === 'Enter') saveName(); });
+    <h2 class="qtitle">${esc(t.nameTitle)}</h2><p class="hint">${esc(t.nameHint)}</p>
+    <input type="text" id="nm" maxlength="40" autocomplete="name" value="${esc(typed)}" placeholder="${esc(t.namePh)}">
+    <div class="nav"><button class="btn pri" data-act="savename">${esc(t.start)}</button></div></div>`;
+  document.getElementById('nm').addEventListener('keydown', e => { if (e.key === 'Enter') saveName(); });
 }
 function saveName(){
   const v = (document.getElementById('nm').value || '').trim();
@@ -279,24 +347,24 @@ function saveName(){
 }
 
 function renderDone(p){
-  const done = lsGet('fb_done', []);
+  const done = lsGet('fb_done', []), t = T();
   const same = PRODUCTS.filter(x => x.cat === p.cat);
   const cnt = same.filter(x => done.includes(x.code)).length;
-  $app.innerHTML = `<div class="wrap">${DEMO ? '<div class="demo">預覽模式：資料只存在這支手機，不會送出</div>' : ''}
-    <div class="done"><div class="big">✅</div><h2>已送出，謝謝！</h2>
-    <p>${esc(p.name)} 的回饋已收到</p>
-    <p style="margin-top:14px">${p.cat === 'sample' ? '請前往下一台，再掃一次 QR code' : '請等候下一個概念介紹'}</p>
-    <p style="font-size:17px;margin-top:18px">${esc(QSETS[p.cat].label)}完成 <b>${cnt} / ${same.length}</b></p>
+  $app.innerHTML = `<div class="wrap">${topbar()}
+    <div class="done"><div class="big">✅</div><h2>${esc(t.doneTitle)}</h2>
+    <p>${esc(t.doneGot(p.name))}</p>
+    <p style="margin-top:14px">${esc(p.cat === 'sample' ? t.doneNextS : t.doneNextC)}</p>
+    <p style="font-size:17px;margin-top:18px">${t.doneCount(esc(L(QSETS[p.cat], 'label')), cnt, same.length)}</p>
     <div class="donelist">${same.map(x => `<span class="dl${done.includes(x.code) ? ' ok' : ''}">${done.includes(x.code) ? '✓ ' : ''}${esc(x.name.replace('Aeria ', ''))}</span>`).join('')}</div>
-    <button class="link" data-act="redo">填錯了？重新填這台</button></div></div>`;
+    <button class="link" data-act="redo">${esc(t.redo)}</button></div></div>`;
 }
 
 function renderLanding(){
-  const done = lsGet('fb_done', []);
-  const sec = cat => `<h3>${esc(QSETS[cat].label)}</h3>` + PRODUCTS.filter(p => p.cat === cat).map(p =>
-    `<button class="item" data-go="${p.code}"><span>${esc(p.name)}<small>${esc(p.sub)}</small></span>${done.includes(p.code) ? '<span class="ck">✓ 已填</span>' : '<span>›</span>'}</button>`).join('');
-  $app.innerHTML = `<div class="wrap">${DEMO ? '<div class="demo">預覽模式</div>' : ''}<div class="brand">INTENZA · 2027 新品體驗回饋</div>
-    <h2 class="qtitle" style="margin-top:10px">請選擇要評分的產品</h2><p class="hint">或直接用相機掃機台上的 QR code</p>
+  const done = lsGet('fb_done', []), t = T();
+  const sec = cat => `<h3>${esc(L(QSETS[cat], 'label'))}</h3>` + PRODUCTS.filter(p => p.cat === cat).map(p =>
+    `<button class="item" data-go="${p.code}"><span>${esc(p.name)}<small>${esc(L(p, 'sub'))}</small></span>${done.includes(p.code) ? `<span class="ck">${esc(t.filled)}</span>` : '<span>›</span>'}</button>`).join('');
+  $app.innerHTML = `<div class="wrap">${topbar()}
+    <h2 class="qtitle" style="margin-top:10px">${esc(t.landTitle)}</h2><p class="hint">${esc(t.landHint)}</p>
     <div class="list">${sec('sample')}${sec('concept')}</div></div>`;
 }
 
@@ -307,7 +375,7 @@ function startProduct(p){
 
 function doSubmit(){
   const p = F.product;
-  const t = document.getElementById('cmt'); if (t) F.comment = t.value;
+  const el = document.getElementById('cmt'); if (el) F.comment = el.value;
   const payload = {name: lsGet('fb_name', ''), code: p.code, product: p.name, cat: p.cat,
     q1: F.ans.q1 || '', q2: F.ans.q2 || '', q3: F.ans.q3 || '', q4: F.ans.q4 || '',
     opts: F.opts.join('、'), comment: F.comment, device: device()};
@@ -316,7 +384,7 @@ function doSubmit(){
     const done = lsGet('fb_done', []); if (!done.includes(p.code)) done.push(p.code); lsSet('fb_done', done);
     F.sending = false; F.step = 'done'; renderForm(); window.scrollTo(0, 0);
   };
-  const fail = err => { F.sending = false; F.error = '送出失敗，請檢查網路後再按一次「送出」。' + (err && err.message ? '（' + err.message + '）' : ''); renderForm(); };
+  const fail = err => { F.sending = false; F.error = T().err + (err && err.message ? '（' + err.message + '）' : ''); renderForm(); };
   if (DEMO){
     const rows = lsGet('fb_demo_rows', []); rows.push(Object.assign({t: Date.now()}, payload)); lsSet('fb_demo_rows', rows);
     setTimeout(ok, 500);
@@ -341,8 +409,9 @@ function formClick(e){
     else { F.opts = F.opts.filter(x => x !== NONE_OPT); F.opts = F.opts.includes(o) ? F.opts.filter(x => x !== o) : F.opts.concat([o]); }
     renderForm(); return;
   }
-  const t = document.getElementById('cmt'); if (t) F.comment = t.value;
+  const el = document.getElementById('cmt'); if (el) F.comment = el.value;
   switch (b.dataset.act){
+    case 'lang': setLang(LANG === 'en' ? 'zh' : 'en'); renderForm(); break;
     case 'next': F.step++; renderForm(); window.scrollTo(0, 0); break;
     case 'back': F.step = Math.max(0, F.step - 1); renderForm(); break;
     case 'submit': if (!F.sending) doSubmit(); break;
@@ -356,11 +425,11 @@ function formClick(e){
 const D = {cat:'sample', metric:'q1', rows:[], updated:null, error:'', timer:null};
 
 function mockRows(){
-  const names = ['王志明','陳美玲','林建宏','張淑芬','李俊傑','黃雅婷','吳國華','劉佩君','蔡宗翰','楊文雄','許家豪','鄭秀英','謝明德','洪怡君','郭志偉','曾麗華','邱正雄','廖淑惠','賴冠宇','周美惠','葉建志','蘇玉珍'];
-  const cm = ['扶手位置很好握','螢幕再亮一點會更好','客戶會喜歡這個顏色','座椅調整不太直覺','價格如果合理會很好賣','噪音比現款小很多','希望有更多顏色選擇','操作很順，長輩也會用','和競品比更有質感','起步有點重','',''];
+  const names = ['王志明','陳美玲','林建宏','張淑芬','李俊傑','黃雅婷','吳國華','劉佩君','蔡宗翰','楊文雄','許家豪','鄭秀英','謝明德','洪怡君','郭志偉','曾麗華','邱正雄','廖淑惠','賴冠宇','周美惠','Kevin Lin','Amy Chen'];
+  const cm = ['扶手位置很好握','螢幕再亮一點會更好','客戶會喜歡這個顏色','座椅調整不太直覺','價格如果合理會很好賣','噪音比現款小很多','Great build quality','操作很順，長輩也會用','和競品比更有質感','起步有點重','',''];
   let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
   const rows = []; const base = {Ti2S:8,ETi2S:7.5,UBi2S:7,RBi2S:7.8,Ti3:8.4,DD02:7.2,DD03:6.5,DD04:7.6,MH:6.9,STx:8.8,E3:8.1,DAP:7.4,SBR:8.6};
-  names.forEach((nm, i) => PRODUCTS.forEach(p => {
+  names.forEach(nm => PRODUCTS.forEach(p => {
     if (rnd() < 0.18) return;
     const r = () => Math.max(1, Math.min(10, Math.round(base[p.code] + (rnd() - 0.5) * 4)));
     const row = {t: Date.now() - Math.floor(rnd() * 3600e3), name: nm, code: p.code, product: p.name, cat: p.cat, q1: r(), q2: r(), q3: r(), q4: p.cat === 'sample' ? r() : null, opts: '', comment: cm[Math.floor(rnd() * cm.length)]};
@@ -374,7 +443,7 @@ function loadDash(){
   if (DEMO){ D.rows = mockRows(); D.updated = new Date(); D.error = ''; renderDash(); return; }
   apiResults(BOOT.key,
     r => { D.rows = r || []; D.updated = new Date(); D.error = ''; renderDash(); },
-    e => { D.error = '讀取失敗，稍後自動重試（' + (e && e.message || '') + '）'; renderDash(); });
+    e => { D.error = T().dErr + '（' + (e && e.message || '') + '）'; renderDash(); });
 }
 
 function stats(){
@@ -397,52 +466,51 @@ function stats(){
 
 function renderDash(){
   document.body.className = 'dash';
-  const S = stats(), qs = QSETS[D.cat], list = Object.values(S.by).filter(s => s.p.cat === D.cat);
+  const t = T(), S = stats(), qs = QSETS[D.cat], list = Object.values(S.by).filter(s => s.p.cat === D.cat);
   if (!qs.rates.find(r => r.id === D.metric)) D.metric = 'q1';
-  const mLabel = qs.rates.find(r => r.id === D.metric).short;
+  const mLabel = L(qs.rates.find(r => r.id === D.metric), 'short');
   const ranked = list.slice().sort((a, b) => (b.avg[D.metric] ?? -1) - (a.avg[D.metric] ?? -1));
   const nS = S.rows.filter(r => r.cat === 'sample').length, nC = S.rows.filter(r => r.cat === 'concept').length;
   const f1 = v => v == null ? '–' : v.toFixed(1);
 
   const rank = ranked.map(s => {
     const v = s.avg[D.metric];
-    const tip = `${s.p.name}｜${mLabel} 平均 ${f1(v)}／10｜${s.n} 人回覆`;
-    return `<div class="lbl">${esc(s.p.name)}<small>${esc(s.p.sub)}</small></div>
-      ${v == null ? '<div class="empty">尚無回覆</div>' : `<div class="track" title="${esc(tip)}"><div class="fill" style="width:${v * 10}%"></div>${[2,4,6,8].map(t => `<i class="tick" style="left:${t * 10}%"></i>`).join('')}</div>`}
-      <div class="val">${f1(v)}</div><div class="n">${s.n} 人</div>`;
+    return `<div class="lbl">${esc(s.p.name)}<small>${esc(L(s.p, 'sub'))}</small></div>
+      ${v == null ? `<div class="empty">${esc(t.dNone)}</div>` : `<div class="track" title="${esc(t.avgTip(s.p.name, mLabel, f1(v), s.n))}"><div class="fill" style="width:${v * 10}%"></div>${[2,4,6,8].map(k => `<i class="tick" style="left:${k * 10}%"></i>`).join('')}</div>`}
+      <div class="val">${f1(v)}</div><div class="n">${esc(t.dN(s.n))}</div>`;
   }).join('');
 
   const cards = list.map(s => {
-    const metrics = qs.rates.map(r => `<div class="mrow" title="${esc(s.p.name + '｜' + r.short + ' 平均 ' + f1(s.avg[r.id]))}"><span>${esc(r.short)}</span><div class="mt"><i style="width:${(s.avg[r.id] || 0) * 10}%"></i></div><b>${f1(s.avg[r.id])}</b></div>`).join('');
+    const metrics = qs.rates.map(r => `<div class="mrow" title="${esc(t.avgTip(s.p.name, L(r, 'short'), f1(s.avg[r.id]), s.n))}"><span>${esc(L(r, 'short'))}</span><div class="mt"><i style="width:${(s.avg[r.id] || 0) * 10}%"></i></div><b>${f1(s.avg[r.id])}</b></div>`).join('');
     let opts = '';
     if (s.p.options){
       const all = s.p.options.concat([NONE_OPT]).map(o => [o, s.opts[o] || 0]).sort((a, b) => b[1] - a[1]);
-      opts = `<div class="sub2">最打動的點（可複選）</div>` + all.map(([o, c]) => {
+      opts = `<div class="sub2">${esc(t.dOpt)}</div>` + all.map(([o, c]) => {
         const pct = s.n ? Math.round(c / s.n * 100) : 0;
-        return `<div class="orow" title="${esc(o + '｜' + c + ' 票，' + pct + '%')}"><span>${esc(o)}</span><div class="mt"><i style="width:${pct}%"></i></div><span class="c">${c} 票 ${pct}%</span></div>`;
+        return `<div class="orow" title="${esc(optLabel(s.p, o) + ' | ' + t.dVotes(c, pct))}"><span>${esc(optLabel(s.p, o))}</span><div class="mt"><i style="width:${pct}%"></i></div><span class="c">${esc(t.dVotes(c, pct))}</span></div>`;
       }).join('');
     }
-    const cm = s.cmts.length ? `<div class="cmts">${s.cmts.map(r => `<div class="cm"><span class="nm">${esc(r.name)}</span>${esc(r.comment)}<span class="sc">整體 ${esc(r.q1 ?? '–')}</span></div>`).join('')}</div>` : '<div class="none">尚無文字建議</div>';
-    return `<div class="pc"><div class="top"><div><div class="grp">${esc(s.p.group)}</div><h3>${esc(s.p.name)}</h3></div><span class="cnt">${s.n} 人回覆</span></div>
-      ${metrics}${opts}<div class="sub2">文字建議（${s.cmts.length}）</div>${cm}</div>`;
+    const cm = s.cmts.length ? `<div class="cmts">${s.cmts.map(r => `<div class="cm"><span class="nm">${esc(r.name)}</span>${esc(r.comment)}<span class="sc">${esc(t.dOverall)} ${esc(r.q1 ?? '–')}</span></div>`).join('')}</div>` : `<div class="none">${esc(t.dNoCmt)}</div>`;
+    return `<div class="pc"><div class="top"><div><div class="grp">${esc(s.p.group)}</div><h3>${esc(s.p.name)}</h3></div><span class="cnt">${esc(t.dResp(s.n))}</span></div>
+      ${metrics}${opts}<div class="sub2">${esc(t.dCmt(s.cmts.length))}</div>${cm}</div>`;
   }).join('');
 
   $app.innerHTML = `<div class="dwrap">
-    ${DEMO ? '<div class="demo">預覽：以下為示範資料，正式上線後會顯示真實回覆</div>' : ''}
-    <div class="dhead"><div><div class="brand">INTENZA · 2027 新品體驗回饋</div><h1>即時結果</h1></div>
-      <div class="upd"><span class="dot"></span>每 15 秒自動更新 · 最後更新 ${D.updated ? D.updated.toLocaleTimeString('zh-TW', {hour12:false}) : '–'}</div></div>
+    ${DEMO ? `<div class="demo">${esc(t.dDemo)}</div>` : ''}
+    <div class="dhead"><div><div class="topbar"><div class="brand">${esc(t.brand)}</div></div><h1>${esc(t.dTitle)}</h1></div>
+      <div class="dright"><div class="upd"><span class="dot"></span>${esc(t.dUpd)} ${D.updated ? D.updated.toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'zh-TW', {hour12:false}) : '–'}</div>${langBtn()}</div></div>
     ${D.error ? `<div class="err">${esc(D.error)}</div>` : ''}
     <div class="kpis">
-      <div class="kpi"><div class="k">參與人數</div><div class="v">${S.people}</div></div>
-      <div class="kpi"><div class="k">總回覆數</div><div class="v">${S.rows.length}</div></div>
-      <div class="kpi"><div class="k">樣機回覆</div><div class="v">${nS}</div></div>
-      <div class="kpi"><div class="k">概念回覆</div><div class="v">${nC}</div></div>
+      <div class="kpi"><div class="k">${esc(t.dPeople)}</div><div class="v">${S.people}</div></div>
+      <div class="kpi"><div class="k">${esc(t.dTotal)}</div><div class="v">${S.rows.length}</div></div>
+      <div class="kpi"><div class="k">${esc(t.dS)}</div><div class="v">${nS}</div></div>
+      <div class="kpi"><div class="k">${esc(t.dC)}</div><div class="v">${nC}</div></div>
     </div>
     <div class="controls">
-      <div class="seg">${['sample','concept'].map(c => `<button class="${D.cat === c ? 'on' : ''}" data-cat="${c}">${QSETS[c].label}</button>`).join('')}</div>
-      <div class="seg">${qs.rates.map(r => `<button class="${D.metric === r.id ? 'on' : ''}" data-metric="${r.id}">${esc(r.short)}</button>`).join('')}</div>
+      <div class="seg">${['sample','concept'].map(c => `<button class="${D.cat === c ? 'on' : ''}" data-cat="${c}">${esc(L(QSETS[c], 'label'))}</button>`).join('')}</div>
+      <div class="seg">${qs.rates.map(r => `<button class="${D.metric === r.id ? 'on' : ''}" data-metric="${r.id}">${esc(L(r, 'short'))}</button>`).join('')}</div>
     </div>
-    <div class="panel"><h2>${esc(qs.label)}排名 · ${esc(mLabel)}</h2><p class="note">平均分數（1–10 顆星）；同一人重填同一產品時只算最後一次</p>
+    <div class="panel"><h2>${esc(t.dRank(L(qs, 'label'), mLabel))}</h2><p class="note">${esc(t.dNote)}</p>
       <div class="rank">${rank}</div>
       <div class="axis"><span></span><div class="ax"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div><span></span><span></span></div>
     </div>
@@ -452,22 +520,23 @@ function renderDash(){
 
 function dashClick(e){
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.act === 'lang'){ setLang(LANG === 'en' ? 'zh' : 'en'); renderDash(); return; }
   if (b.dataset.cat){ D.cat = b.dataset.cat; D.metric = 'q1'; renderDash(); }
   if (b.dataset.metric){ D.metric = b.dataset.metric; renderDash(); }
 }
 
-/* ================= QR 立牌列印頁 ================= */
+/* ================= QR 立牌列印頁（卡片固定中英對照） ================= */
 function renderQr(){
   document.body.className = 'qr';
   const base = BOOT.base || 'https://script.google.com/macros/s/（你的部署ID）/exec';
   const dashUrl = base + '?page=dash&key=' + encodeURIComponent(BOOT.key || '');
-  $app.innerHTML = `<div class="qhelp"><b>QR 立牌列印頁</b>：每張為 A5（一張 A4 印 2 張，沿虛線裁切）。按 <b>Ctrl/⌘ + P</b> 列印，邊界選「無」。<br>
-    即時儀表板（主持人用，請勿外流）：<br><code>${esc(dashUrl)}</code></div>
-    <div class="qcards">${PRODUCTS.map(p => `<div class="qc"><span class="qtag${p.cat === 'concept' ? ' c' : ''}">${esc(QSETS[p.cat].label)}</span>
-      <div class="qn">${esc(p.name)}</div><div class="qs">${esc(p.sub)}</div>
+  $app.innerHTML = `<div class="qhelp"><div class="topbar"><span></span>${langBtn()}</div>${T().qHelp}<br><code>${esc(dashUrl)}</code></div>
+    <div class="qcards">${PRODUCTS.map(p => `<div class="qc"><span class="qtag${p.cat === 'concept' ? ' c' : ''}">${esc(QSETS[p.cat].label)} · ${esc(QSETS[p.cat].label_en)}</span>
+      <div class="qn">${esc(p.name)}</div><div class="qs">${esc(p.sub)}${p.sub_en !== p.sub ? `<br><span class="qse">${esc(p.sub_en)}</span>` : ''}</div>
       <div class="qimg" id="qr-${p.code}"></div>
       <div class="qt">📱 打開相機掃描 · 約 60 秒完成</div>
-      <div class="qf">INTENZA · 2027 新品體驗 · 內部使用</div></div>`).join('')}</div>`;
+      <div class="qte">Scan with your phone camera · about 60 seconds</div>
+      <div class="qf">INTENZA · 2027 新品體驗 · 內部使用 · INTERNAL ONLY</div></div>`).join('')}</div>`;
   PRODUCTS.forEach(p => {
     const q = qrcode(0, 'M'); q.addData(base + '?p=' + p.code); q.make();
     document.getElementById('qr-' + p.code).innerHTML = q.createSvgTag({cellSize: 8, margin: 0, scalable: true});
@@ -479,9 +548,10 @@ function renderQr(){
   const page = BOOT.page || 'form';
   if (page === 'dash'){
     $app.addEventListener('click', dashClick);
-    $app.innerHTML = '<div class="dmsg">載入中…</div>';
+    $app.innerHTML = `<div class="dmsg">${esc(T().dLoading)}</div>`;
     loadDash(); D.timer = setInterval(loadDash, 15000);
   } else if (page === 'qr'){
+    $app.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.act === 'lang'){ setLang(LANG === 'en' ? 'zh' : 'en'); renderQr(); } });
     renderQr();
   } else {
     $app.addEventListener('click', formClick);
