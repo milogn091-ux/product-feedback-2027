@@ -67,8 +67,12 @@ textarea:focus,input:focus{outline:none;border-color:var(--dark)}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .lang{flex:none;font-size:16px;font-weight:700;padding:6px 14px;border-radius:99px;border:2px solid var(--dark);background:#fff;color:var(--dark);cursor:pointer;min-height:40px}
 .dright{display:flex;gap:12px;align-items:center}
-.qc .qse{font-size:18px}
-.qc .qte{font-size:16px;color:var(--ink2);margin-top:2px}
+.qc .qse{font-size:15px;color:#8a8f99;margin-top:1mm}
+.qc .qtz{font-weight:500;font-size:13px;letter-spacing:.04em;opacity:.8;margin-left:6px}
+.langsel{flex:none;display:inline-flex;align-items:center;gap:4px;border:2px solid var(--dark);border-radius:99px;padding:2px 6px 2px 10px;background:#fff;min-height:40px}
+.langsel select{border:0;background:transparent;font-size:16px;font-weight:700;color:var(--dark);font-family:inherit;padding:6px 2px;cursor:pointer}
+.langsel select:focus{outline:none}
+.qc .qte{font-size:14px;color:#8a8f99;margin-top:1mm}
 
 /* ---------- Dashboard ---------- */
 body.dash{font-size:16px;background:#f3f4f6}
@@ -122,26 +126,29 @@ body.dash{font-size:16px;background:#f3f4f6}
 .dmsg{padding:40px;text-align:center;color:var(--ink2)}
 @media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.rank,.axis{grid-template-columns:110px 1fr 40px 40px}.cards{grid-template-columns:1fr}}
 
-/* ---------- QR cards ---------- */
+/* ---------- QR cards (A6, 4 per A4) ---------- */
 body.qr{background:#e9eaee;font-size:16px}
 .qhelp{max-width:900px;margin:20px auto;background:#fff;border-radius:14px;padding:18px 22px;line-height:1.6}
 .qhelp code{background:#f1f2f4;padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
-.qcards{display:flex;flex-direction:column;align-items:center;gap:20px;padding-bottom:40px}
-.qc{width:210mm;height:148mm;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10mm 12mm;position:relative;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.qc .qtag{font-size:18px;font-weight:700;letter-spacing:.1em;padding:4px 16px;border-radius:99px;background:var(--dark);color:#fff}
+.qcards{display:grid;grid-template-columns:105mm 105mm;width:210mm;margin:0 auto 40px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.qc{width:105mm;height:148.4mm;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6mm 5mm 9mm;position:relative;text-align:center;border-right:1px dashed #bbb;border-bottom:1px dashed #bbb;break-inside:avoid;page-break-inside:avoid}
+.qc:nth-child(2n){border-right:0}
+.qc .qtag{font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 12px;border-radius:99px;background:var(--dark);color:#fff}
 .qc .qtag.c{background:var(--gold);color:var(--dark)}
-.qc .qn{font-size:44px;font-weight:800;margin:8px 0 0;line-height:1.1}
-.qc .qs{font-size:22px;color:var(--ink2);margin-bottom:4mm;line-height:1.25}
-.qc .qimg{width:58mm;height:58mm}
-.qc .qimg svg{width:58mm;height:58mm;display:block}
-.qc .qt{font-size:21px;font-weight:700;margin-top:4mm}
-.qc .qf{position:absolute;bottom:6mm;left:0;right:0;font-size:12px;color:#8a8f99;letter-spacing:.08em}
+.qc .qtz{font-weight:500;font-size:10px;letter-spacing:.04em;opacity:.8;margin-left:4px}
+.qc .qn{font-size:30px;font-weight:800;margin:5px 0 0;line-height:1.1}
+.qc .qs{font-size:16px;color:var(--ink);font-weight:600;line-height:1.25;margin-top:2px}
+.qc .qse{font-size:11px;color:#8a8f99;margin-top:1px}
+.qc .qimg{width:52mm;height:52mm;margin-top:3.5mm}
+.qc .qimg svg{width:52mm;height:52mm;display:block}
+.qc .qt{font-size:13px;font-weight:700;margin-top:3.5mm}
+.qc .qte{font-size:10.5px;color:#8a8f99;margin-top:1px}
+.qc .qf{position:absolute;bottom:3.5mm;left:0;right:0;font-size:7.5px;color:#9a9fa8;letter-spacing:.08em}
 @media print{
   @page{size:A4 portrait;margin:0}
   body.qr{background:#fff}
   .qhelp{display:none}
-  .qcards{gap:0;padding:0}
-  .qc{box-shadow:none;height:148.5mm;page-break-inside:avoid;break-inside:avoid;border-bottom:1px dashed #ccc}
+  .qcards{margin:0;box-shadow:none}
 }
 </style>
 </head>
@@ -218,7 +225,7 @@ const TXT = {
     dVotes:(c, p) => `${c} 票 ${p}%`, dCmt:n => `文字建議（${n}）`, dNoCmt:'尚無文字建議', dOverall:'整體',
     dDemo:'預覽：以下為示範資料，正式上線後會顯示真實回覆', dLoading:'載入中…', dErr:'讀取失敗，稍後自動重試',
     avgTip:(p, m, v, n) => `${p}｜${m} 平均 ${v}／10｜${n} 人回覆`,
-    qHelp:'<b>QR 立牌列印頁</b>：每張為 A5（一張 A4 印 2 張，沿虛線裁切）。按 <b>Ctrl/⌘ + P</b> 列印，邊界選「無」。<br>即時儀表板（主持人用，請勿外流）：'
+    qHelp:'<b>QR 立牌列印頁</b>：每張為 A6（一張 A4 印 4 張，沿虛線裁切）。按 <b>Ctrl/⌘ + P</b> 列印，邊界選「無」。<br>即時儀表板（主持人用，請勿外流）：'
   },
   en: {
     brand:'INTENZA · 2027 NEW PRODUCT FEEDBACK', demo:'Preview mode: answers stay on this phone and are not sent', demoShort:'Preview mode',
@@ -239,9 +246,115 @@ const TXT = {
     dVotes:(c, p) => `${c} · ${p}%`, dCmt:n => `Comments (${n})`, dNoCmt:'No comments yet', dOverall:'Overall',
     dDemo:'Preview: sample data shown. Real responses appear once the survey is live.', dLoading:'Loading…', dErr:'Could not load. Retrying shortly',
     avgTip:(p, m, v, n) => `${p} | ${m} average ${v}/10 | ${n} responses`,
-    qHelp:'<b>QR card print page</b>: each card is A5 (two per A4 sheet; cut along the dashed line). Press <b>Ctrl/⌘ + P</b> and set margins to “None”.<br>Live dashboard (presenter only, keep private):'
+    qHelp:'<b>QR card print page</b>: each card is A6 (four per A4 sheet; cut along the dashed lines). Press <b>Ctrl/⌘ + P</b> and set margins to “None”.<br>Live dashboard (presenter only, keep private):'
   }
 };
+
+/* ================= 其他語言：日文 / 韓文 / 荷蘭文 / 德文 ================= */
+const LANGS = [['en','English'],['zh','中文'],['ja','日本語'],['ko','한국어'],['nl','Nederlands'],['de','Deutsch']];
+const NONE_TX = {zh:'以上都沒有', en:'None of these', ja:'該当なし', ko:'해당 없음', nl:'Geen van deze', de:'Nichts davon'};
+// 產品說明與概念選項：[說明, [選項…]]
+const PTX = {
+  ja: {Ti2S:['トレッドミル'], ETi2S:['エリプティカル'], UBi2S:['アップライトバイク'], RBi2S:['リカンベントバイク'], Ti3:['トレッドミル'],
+    DD02:['レッグエクステンション / レッグカール'], DD03:['アブドミナル / バックエクステンション'], DD04:['ラットプルダウン / シーテッドロウ'],
+    MH:['3-in-1 マルチステーション'], STx:['スラット式トレッドミル（3モード）'],
+    E3:['デザイン + AIコンセプト', ['外観デザイン','AIランニングコーチ','22" / 27" タッチスクリーン','ワイヤレス充電','IntenzaCast','追加アプリ']],
+    DAP:['デュアル・アジャスタブル・プーリー + インクラインベンチ', ['4:1 / 2:1 比率切替','ランドマイン（オプション）','SBR+ とモジュール共通','アジャスタブル・インクラインベンチ']],
+    SBR:['Smith / Half Rack / Power Rack', ['自動で戻る J フック','軽負荷スタートのスミス（4.5 kg 以下）','番号付き支柱・6 cm ピッチ','スミス / ハーフ / パワーラックのフルラインナップ']]},
+  ko: {Ti2S:['트레드밀'], ETi2S:['일립티컬'], UBi2S:['업라이트 바이크'], RBi2S:['리컴번트 바이크'], Ti3:['트레드밀'],
+    DD02:['레그 익스텐션 / 레그 컬'], DD03:['복근 / 백 익스텐션'], DD04:['랫 풀다운 / 시티드 로우'],
+    MH:['3-in-1 멀티 스테이션'], STx:['슬랫 트레드밀 (3가지 모드)'],
+    E3:['디자인 + AI 콘셉트', ['외관 디자인','AI 러닝 코치','22" / 27" 터치스크린','무선 충전','IntenzaCast','추가 앱']],
+    DAP:['듀얼 조절식 풀리 + 인클라인 벤치', ['4:1 / 2:1 비율 전환','랜드마인 옵션','SBR+와 모듈 공유','조절식 인클라인 벤치']],
+    SBR:['Smith / Half Rack / Power Rack', ['자동 복귀 J-훅','시작 무게가 가벼운 스미스 (4.5 kg 이하)','번호가 표시된 업라이트, 6 cm 간격','스미스 / 하프 / 파워 랙 풀 라인업']]},
+  nl: {Ti2S:['Loopband'], ETi2S:['Crosstrainer'], UBi2S:['Hometrainer (rechtop)'], RBi2S:['Ligfiets'], Ti3:['Loopband'],
+    DD02:['Beenstrekker / beenbuiger'], DD03:['Buikspieren / rugstrekker'], DD04:['Lat pulldown / zittend roeien'],
+    MH:['3-in-1 multistation'], STx:['Lamellenloopband (3 modi)'],
+    E3:['Ontwerp + AI-concept', ['Uiterlijk ontwerp','AI-hardloopcoach','22" / 27" touchscreen','Draadloos opladen','IntenzaCast','Extra apps']],
+    DAP:['Dubbele verstelbare kabeltoren + incline-bank', ['Overbrenging 4:1 / 2:1 wisselen','Optionele landmine','Deelt modules met SBR+','Verstelbare incline-bank']],
+    SBR:['Smith / Half Rack / Power Rack', ['Automatisch terugklappende J-hooks','Smith met lichte startweerstand (≤4,5 kg)','Genummerde staanders, 6 cm gatafstand','Volledige Smith / Half / Power-lijn']]},
+  de: {Ti2S:['Laufband'], ETi2S:['Crosstrainer'], UBi2S:['Ergometer (aufrecht)'], RBi2S:['Liegeergometer'], Ti3:['Laufband'],
+    DD02:['Beinstrecker / Beinbeuger'], DD03:['Bauch / Rückenstrecker'], DD04:['Latzug / Rudern sitzend'],
+    MH:['3-in-1-Multistation'], STx:['Lamellenlaufband (3 Modi)'],
+    E3:['Design + KI-Konzept', ['Äußeres Design','KI-Laufcoach','22" / 27" Touchscreen','Kabelloses Laden','IntenzaCast','Zusätzliche Apps']],
+    DAP:['Doppelter verstellbarer Kabelzug + Schrägbank', ['Umschaltbare Übersetzung 4:1 / 2:1','Optionale Landmine','Gemeinsame Module mit SBR+','Verstellbare Schrägbank']],
+    SBR:['Smith / Half Rack / Power Rack', ['Automatisch zurückschwenkende J-Hooks','Smith mit leichtem Startgewicht (≤4,5 kg)','Nummerierte Streben, 6 cm Lochabstand','Komplette Smith- / Half- / Power-Rack-Serie']]}
+};
+// 類別名稱與題目：{sample:[類別, [[題目, 提示?], …]], concept:[…]}
+const QTX = {
+  ja: {sample:['実機体験', [['全体として、この製品は気に入りましたか？'], ['操作性や使い心地はいかがですか？', '分かりやすさ・スムーズさ・快適さ'], ['外観や質感はいかがですか？'], ['お客様に自信を持って販売できますか？']]],
+       concept:['コンセプトデザイン', [['このコンセプトは気に入りましたか？'], ['お客様にこの製品は必要だと思いますか？'], ['競合製品と比べて優位性はありますか？']]]},
+  ko: {sample:['실물 체험', [['전반적으로 이 제품이 마음에 드시나요?'], ['조작감과 사용감은 어떤가요?', '익히기 쉬움, 부드러움, 편안함'], ['외관과 마감 품질은 어떤가요?'], ['고객에게 자신 있게 판매할 수 있나요?']]],
+       concept:['콘셉트 디자인', [['이 콘셉트가 마음에 드시나요?'], ['고객에게 이 제품이 필요할까요?'], ['경쟁 제품보다 우위가 있나요?']]]},
+  nl: {sample:['Praktijktest', [['Hoe goed bevalt dit product je in het algemeen?'], ['Hoe voelt het in gebruik?', 'Makkelijk te leren, soepel, comfortabel'], ['Hoe beoordeel je het uiterlijk en de afwerking?'], ['Hoe zeker ben je dat je dit aan klanten kunt verkopen?']]],
+       concept:['Conceptontwerp', [['Hoe goed bevalt dit concept je?'], ['Hebben je klanten dit nodig?'], ['Is het beter dan de concurrentie?']]]},
+  de: {sample:['Praxistest', [['Wie gefällt Ihnen das Produkt insgesamt?'], ['Wie fühlt sich die Bedienung an?', 'Leicht erlernbar, flüssig, bequem'], ['Wie bewerten Sie Optik und Verarbeitung?'], ['Wie sicher sind Sie, dass Sie es an Kunden verkaufen können?']]],
+       concept:['Konzeptdesign', [['Wie gefällt Ihnen dieses Konzept?'], ['Brauchen Ihre Kunden so etwas?'], ['Ist es der Konkurrenz überlegen?']]]}
+};
+Object.assign(LABELS, {
+  ja: ['', 'とても悪い 😣','かなり悪い 😣','悪い 🙁','やや悪い 🙁','普通 😐','まあまあ 😐','良い 🙂','とても良い 😀','すばらしい 🤩','最高 🤩'],
+  ko: ['', '최악 😣','매우 나쁨 😣','나쁨 🙁','다소 나쁨 🙁','보통 😐','괜찮음 😐','좋음 🙂','매우 좋음 😀','훌륭함 🤩','최고 🤩'],
+  nl: ['', 'Heel slecht 😣','Zeer slecht 😣','Slecht 🙁','Matig 🙁','Gemiddeld 😐','Redelijk 😐','Goed 🙂','Zeer goed 😀','Geweldig 🤩','Uitstekend 🤩'],
+  de: ['', 'Furchtbar 😣','Sehr schlecht 😣','Schlecht 🙁','Eher schlecht 🙁','Durchschnittlich 😐','In Ordnung 😐','Gut 🙂','Sehr gut 😀','Hervorragend 🤩','Ausgezeichnet 🤩']
+});
+Object.assign(TXT, {
+  ja: {brand:'INTENZA · 2027 新製品フィードバック', demo:'プレビューモード：回答はこの端末にのみ保存され、送信されません',
+    who:'お名前：', notMe:'別の人です', prog:(n, t) => `質問 ${n} / ${t}`,
+    scaleLo:'1 = とても悪い', scaleHi:'10 = 最高', tapStars:'星をタップして評価してください', back:'‹ 戻る', next:'次へ ›',
+    optsTitle:'最も魅力を感じた点はどれですか？', optsHint:'複数選択できます',
+    cmtTitle:'ご意見はありますか？', cmtHint:'一言で結構です（任意）', cmtPh:'例：ハンドルをもう少し長くしてほしい',
+    mic:'🎤 文字入力が面倒な場合は、キーボードのマイクを押して話すだけで入力できます', submit:'送信 ✓', sending:'送信中…',
+    err:'送信できませんでした。通信状況を確認して、もう一度「送信」を押してください。',
+    nameTitle:'お名前を入力してください', nameHint:'入力は一度だけで大丈夫です。次の機種からは自動で入ります', namePh:'例：山田太郎', start:'開始 ›',
+    doneTitle:'送信しました。ありがとうございます！', doneGot:p => `${p} へのフィードバックを受け付けました`,
+    doneNextS:'次の機種へ移動し、QRコードを読み取ってください', doneNextC:'次のコンセプト紹介をお待ちください',
+    doneCount:(l, c, n) => `${l}：<b>${c} / ${n}</b> 完了`, redo:'間違えた場合：この製品をもう一度回答する',
+    landTitle:'評価する製品を選んでください', landHint:'または、機器のQRコードをカメラで読み取ってください', filled:'✓ 回答済み'},
+  ko: {brand:'INTENZA · 2027 신제품 피드백', demo:'미리보기 모드: 답변은 이 기기에만 저장되며 전송되지 않습니다',
+    who:'이름: ', notMe:'제가 아니에요', prog:(n, t) => `질문 ${n} / ${t}`,
+    scaleLo:'1 = 최악', scaleHi:'10 = 최고', tapStars:'별을 눌러 평가해 주세요', back:'‹ 이전', next:'다음 ›',
+    optsTitle:'가장 마음에 드는 점은 무엇인가요?', optsHint:'여러 개를 선택할 수 있습니다',
+    cmtTitle:'제안하실 점이 있나요?', cmtHint:'한 문장이면 충분합니다 (선택 사항)', cmtPh:'예: 손잡이가 조금 더 길었으면 좋겠어요',
+    mic:'🎤 입력이 번거로우시면 키보드의 마이크 버튼을 누르고 말씀하세요', submit:'제출 ✓', sending:'전송 중…',
+    err:'전송하지 못했습니다. 네트워크 연결을 확인한 뒤 「제출」을 다시 눌러 주세요.',
+    nameTitle:'이름을 입력해 주세요', nameHint:'한 번만 입력하면 다음 기기부터 자동으로 기억됩니다', namePh:'예: 김민수', start:'시작 ›',
+    doneTitle:'제출되었습니다. 감사합니다!', doneGot:p => `${p}에 대한 피드백이 접수되었습니다`,
+    doneNextS:'다음 기기로 이동해 QR 코드를 스캔해 주세요', doneNextC:'다음 콘셉트 소개를 기다려 주세요',
+    doneCount:(l, c, n) => `${l}: <b>${c} / ${n}</b> 완료`, redo:'잘못 입력하셨나요? 이 제품 다시 작성하기',
+    landTitle:'평가할 제품을 선택해 주세요', landHint:'또는 기기에 붙은 QR 코드를 카메라로 스캔해 주세요', filled:'✓ 완료'},
+  nl: {brand:'INTENZA · 2027 FEEDBACK NIEUWE PRODUCTEN', demo:'Voorbeeldmodus: antwoorden blijven op deze telefoon en worden niet verzonden',
+    who:'Naam: ', notMe:'Dat ben ik niet', prog:(n, t) => `Vraag ${n} van ${t}`,
+    scaleLo:'1 = Heel slecht', scaleHi:'10 = Uitstekend', tapStars:'Tik op een ster om te beoordelen', back:'‹ Terug', next:'Volgende ›',
+    optsTitle:'Wat spreekt je het meest aan?', optsHint:'Je kunt meerdere opties kiezen',
+    cmtTitle:'Heb je suggesties?', cmtHint:'Eén zin is genoeg (optioneel)', cmtPh:'Bijv. de handgrepen mogen iets langer',
+    mic:'🎤 Liever niet typen? Tik op de microfoon op je toetsenbord en spreek je antwoord in', submit:'Versturen ✓', sending:'Bezig met versturen…',
+    err:'Versturen is mislukt. Controleer je verbinding en tik opnieuw op Versturen.',
+    nameTitle:'Vul je naam in', nameHint:'Dit hoeft maar één keer; je telefoon onthoudt het', namePh:'Bijv. Jan de Vries', start:'Starten ›',
+    doneTitle:'Verstuurd. Bedankt!', doneGot:p => `Je feedback over ${p} is ontvangen`,
+    doneNextS:'Ga naar het volgende toestel en scan de QR-code', doneNextC:'Wacht op het volgende concept',
+    doneCount:(l, c, n) => `${l}: <b>${c} van ${n}</b> klaar`, redo:'Vergissing gemaakt? Vul dit product opnieuw in',
+    landTitle:'Kies een product om te beoordelen', landHint:'Of scan de QR-code op het toestel met je camera', filled:'✓ Klaar'},
+  de: {brand:'INTENZA · 2027 FEEDBACK NEUE PRODUKTE', demo:'Vorschaumodus: Antworten bleiben auf diesem Telefon und werden nicht gesendet',
+    who:'Name: ', notMe:'Das bin ich nicht', prog:(n, t) => `Frage ${n} von ${t}`,
+    scaleLo:'1 = Furchtbar', scaleHi:'10 = Ausgezeichnet', tapStars:'Tippen Sie auf einen Stern, um zu bewerten', back:'‹ Zurück', next:'Weiter ›',
+    optsTitle:'Was spricht Sie am meisten an?', optsHint:'Mehrfachauswahl möglich',
+    cmtTitle:'Haben Sie Verbesserungsvorschläge?', cmtHint:'Ein Satz genügt (optional)', cmtPh:'z. B. Die Haltegriffe könnten etwas länger sein',
+    mic:'🎤 Keine Lust zu tippen? Tippen Sie auf das Mikrofon Ihrer Tastatur und sprechen Sie', submit:'Absenden ✓', sending:'Wird gesendet…',
+    err:'Senden fehlgeschlagen. Bitte prüfen Sie Ihre Verbindung und tippen Sie erneut auf „Absenden“.',
+    nameTitle:'Bitte geben Sie Ihren Namen ein', nameHint:'Nur einmal nötig – Ihr Telefon merkt sich den Namen', namePh:'z. B. Max Müller', start:'Los geht’s ›',
+    doneTitle:'Gesendet. Vielen Dank!', doneGot:p => `Ihr Feedback zu ${p} ist eingegangen`,
+    doneNextS:'Bitte gehen Sie zum nächsten Gerät und scannen Sie dessen QR-Code', doneNextC:'Bitte warten Sie auf das nächste Konzept',
+    doneCount:(l, c, n) => `${l}: <b>${c} von ${n}</b> erledigt`, redo:'Vertippt? Dieses Produkt noch einmal bewerten',
+    landTitle:'Wählen Sie ein Produkt zur Bewertung', landHint:'Oder scannen Sie den QR-Code am Gerät mit Ihrer Kamera', filled:'✓ Erledigt'}
+});
+Object.entries(PTX).forEach(([lg, m]) => Object.entries(m).forEach(([code, v]) => {
+  const p = PRODUCTS.find(x => x.code === code); if (!p) return;
+  p['sub_' + lg] = v[0]; if (v[1]) p['options_' + lg] = v[1];
+}));
+Object.entries(QTX).forEach(([lg, m]) => Object.entries(m).forEach(([cat, v]) => {
+  QSETS[cat]['label_' + lg] = v[0];
+  v[1].forEach((q, i) => { const r = QSETS[cat].rates[i]; r['title_' + lg] = q[0]; if (q[1]) r['hint_' + lg] = q[1]; });
+}));
 
 /* ================= 共用小工具 ================= */
 const GAS = (typeof google !== 'undefined' && !!google.script);
@@ -264,13 +377,15 @@ function lsGet(k, d){ try{ const v = localStorage.getItem(k); return v == null ?
 function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12,2 15.1,8.6 22,9.3 16.8,14.2 18.2,21.2 12,17.6 5.8,21.2 7.2,14.2 2,9.3 8.9,8.6"/></svg>';
 
-let LANG = (() => { const q = new URLSearchParams(location.search).get('lang'); return q === 'en' || q === 'zh' ? q : lsGet('fb_lang', 'en') === 'zh' ? 'zh' : 'en'; })();
-const T = () => TXT[LANG];
-const L = (o, k) => (LANG === 'en' && o[k + '_en']) ? o[k + '_en'] : o[k];           // 物件欄位依語言取值
-const optLabel = (p, zh) => { if (zh === NONE_OPT) return LANG === 'en' ? NONE_OPT_EN : NONE_OPT; const i = (p.options || []).indexOf(zh); return (LANG === 'en' && i >= 0 && p.options_en) ? p.options_en[i] : zh; };
-const langBtn = () => `<button class="lang" data-act="lang" aria-label="Switch language">${LANG === 'en' ? '中文' : 'EN'}</button>`;
-function setLang(l){ LANG = l; lsSet('fb_lang', l); document.documentElement.lang = l === 'en' ? 'en' : 'zh-Hant'; }
-document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-Hant';
+const LCODES = LANGS.map(l => l[0]);
+let LANG = (() => { const q = new URLSearchParams(location.search).get('lang'); if (LCODES.includes(q)) return q; const s = lsGet('fb_lang', 'en'); return LCODES.includes(s) ? s : 'en'; })();
+const T = () => Object.assign({}, TXT.en, TXT[LANG] || {});
+const L = (o, k) => { if (LANG !== 'zh'){ if (o[k + '_' + LANG] != null) return o[k + '_' + LANG]; if (o[k + '_en'] != null) return o[k + '_en']; } return o[k]; };   // 物件欄位依語言取值，缺的用英文
+const optLabel = (p, zh) => { if (zh === NONE_OPT) return NONE_TX[LANG] || NONE_OPT_EN; const i = (p.options || []).indexOf(zh); if (LANG === 'zh' || i < 0) return zh; const arr = p['options_' + LANG] || p.options_en; return arr ? arr[i] : zh; };
+const langBtn = () => `<button class="lang" data-act="lang" aria-label="Switch language">${LANG === 'zh' ? 'EN' : '中文'}</button>`;   // 儀表板 / QR 頁：中英切換
+const langSel = () => `<label class="langsel"><span aria-hidden="true">🌐</span><select id="langsel" aria-label="Language">${LANGS.map(([c, n]) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`;   // 問卷：多語言
+function setLang(l){ LANG = LCODES.includes(l) ? l : 'en'; lsSet('fb_lang', LANG); document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : LANG; }
+document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : LANG;
 
 /* ================= 填寫頁 ================= */
 const F = {product:null, step:0, ans:{}, opts:[], comment:'', sending:false, error:'', editingName:false, timer:null};
@@ -287,7 +402,7 @@ function steps(p){
   return s;
 }
 function topbar(){
-  return `${DEMO ? `<div class="demo">${esc(T().demo)}</div>` : ''}<div class="topbar"><div class="brand">${esc(T().brand)}</div>${langBtn()}</div>`;
+  return `${DEMO ? `<div class="demo">${esc(T().demo)}</div>` : ''}<div class="topbar"><div class="brand">${esc(T().brand)}</div>${langSel()}</div>`;
 }
 function header(p){
   const name = lsGet('fb_name', '');
@@ -411,7 +526,6 @@ function formClick(e){
   }
   const el = document.getElementById('cmt'); if (el) F.comment = el.value;
   switch (b.dataset.act){
-    case 'lang': setLang(LANG === 'en' ? 'zh' : 'en'); renderForm(); break;
     case 'next': F.step++; renderForm(); window.scrollTo(0, 0); break;
     case 'back': F.step = Math.max(0, F.step - 1); renderForm(); break;
     case 'submit': if (!F.sending) doSubmit(); break;
@@ -520,7 +634,7 @@ function renderDash(){
 
 function dashClick(e){
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.act === 'lang'){ setLang(LANG === 'en' ? 'zh' : 'en'); renderDash(); return; }
+  if (b.dataset.act === 'lang'){ setLang(LANG === 'zh' ? 'en' : 'zh'); renderDash(); return; }
   if (b.dataset.cat){ D.cat = b.dataset.cat; D.metric = 'q1'; renderDash(); }
   if (b.dataset.metric){ D.metric = b.dataset.metric; renderDash(); }
 }
@@ -531,12 +645,12 @@ function renderQr(){
   const base = BOOT.base || 'https://script.google.com/macros/s/（你的部署ID）/exec';
   const dashUrl = base + '?page=dash&key=' + encodeURIComponent(BOOT.key || '');
   $app.innerHTML = `<div class="qhelp"><div class="topbar"><span></span>${langBtn()}</div>${T().qHelp}<br><code>${esc(dashUrl)}</code></div>
-    <div class="qcards">${PRODUCTS.map(p => `<div class="qc"><span class="qtag${p.cat === 'concept' ? ' c' : ''}">${esc(QSETS[p.cat].label)} · ${esc(QSETS[p.cat].label_en)}</span>
-      <div class="qn">${esc(p.name)}</div><div class="qs">${esc(p.sub)}${p.sub_en !== p.sub ? `<br><span class="qse">${esc(p.sub_en)}</span>` : ''}</div>
+    <div class="qcards">${PRODUCTS.map(p => `<div class="qc"><span class="qtag${p.cat === 'concept' ? ' c' : ''}">${esc(QSETS[p.cat].label_en)} <span class="qtz">${esc(QSETS[p.cat].label)}</span></span>
+      <div class="qn">${esc(p.name)}</div><div class="qs">${esc(p.sub_en)}</div>${p.sub_en !== p.sub ? `<div class="qse">${esc(p.sub)}</div>` : ''}
       <div class="qimg" id="qr-${p.code}"></div>
-      <div class="qt">📱 打開相機掃描 · 約 60 秒完成</div>
-      <div class="qte">Scan with your phone camera · about 60 seconds</div>
-      <div class="qf">INTENZA · 2027 新品體驗 · 內部使用 · INTERNAL ONLY</div></div>`).join('')}</div>`;
+      <div class="qt">📱 Scan with your phone camera · about 60 seconds</div>
+      <div class="qte">打開相機掃描 · 約 60 秒完成</div>
+      <div class="qf">INTENZA · 2027 NEW PRODUCT FEEDBACK · INTERNAL ONLY · 內部使用</div></div>`).join('')}</div>`;
   PRODUCTS.forEach(p => {
     const q = qrcode(0, 'M'); q.addData(base + '?p=' + p.code); q.make();
     document.getElementById('qr-' + p.code).innerHTML = q.createSvgTag({cellSize: 8, margin: 0, scalable: true});
@@ -551,10 +665,15 @@ function renderQr(){
     $app.innerHTML = `<div class="dmsg">${esc(T().dLoading)}</div>`;
     loadDash(); D.timer = setInterval(loadDash, 15000);
   } else if (page === 'qr'){
-    $app.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.act === 'lang'){ setLang(LANG === 'en' ? 'zh' : 'en'); renderQr(); } });
+    $app.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.act === 'lang'){ setLang(LANG === 'zh' ? 'en' : 'zh'); renderQr(); } });
     renderQr();
   } else {
     $app.addEventListener('click', formClick);
+    $app.addEventListener('change', e => {
+      if (e.target.id !== 'langsel') return;
+      const c = document.getElementById('cmt'); if (c) F.comment = c.value;
+      setLang(e.target.value); renderForm();
+    });
     F.product = byCode(BOOT.code) || null;
     renderForm();
   }
