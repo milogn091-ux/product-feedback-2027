@@ -126,24 +126,24 @@ body.dash{font-size:16px;background:#f3f4f6}
 .dmsg{padding:40px;text-align:center;color:var(--ink2)}
 @media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.rank,.axis{grid-template-columns:110px 1fr 40px 40px}.cards{grid-template-columns:1fr}}
 
-/* ---------- QR cards (A6, 4 per A4) ---------- */
+/* ---------- QR cards (A6, 4 per A4)：黑底白字 ---------- */
 body.qr{background:#e9eaee;font-size:16px}
 .qhelp{max-width:900px;margin:20px auto;background:#fff;border-radius:14px;padding:18px 22px;line-height:1.6}
 .qhelp code{background:#f1f2f4;padding:2px 6px;border-radius:6px;font-size:13px;word-break:break-all}
-.qcards{display:grid;grid-template-columns:105mm 105mm;width:210mm;margin:0 auto 40px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
-.qc{width:105mm;height:148.4mm;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6mm 5mm 9mm;position:relative;text-align:center;border-right:1px dashed #bbb;border-bottom:1px dashed #bbb;break-inside:avoid;page-break-inside:avoid}
+.qcards{display:grid;grid-template-columns:105mm 105mm;width:210mm;margin:0 auto 40px;background:#0f1115;box-shadow:0 1px 4px rgba(0,0,0,.12);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.qc{width:105mm;height:148.4mm;background:#0f1115;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6mm 5mm 9mm;position:relative;text-align:center;border-right:1px dashed #5a5f69;border-bottom:1px dashed #5a5f69;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .qc:nth-child(2n){border-right:0}
-.qc .qtag{font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 12px;border-radius:99px;background:var(--dark);color:#fff}
-.qc .qtag.c{background:var(--gold);color:var(--dark)}
-.qc .qtz{font-weight:500;font-size:10px;letter-spacing:.04em;opacity:.8;margin-left:4px}
-.qc .qn{font-size:30px;font-weight:800;margin:5px 0 0;line-height:1.1}
-.qc .qs{font-size:16px;color:var(--ink);font-weight:600;line-height:1.25;margin-top:2px}
-.qc .qse{font-size:11px;color:#8a8f99;margin-top:1px}
-.qc .qimg{width:52mm;height:52mm;margin-top:3.5mm}
+.qc .qtag{font-size:12px;font-weight:700;letter-spacing:.08em;padding:3px 12px;border-radius:99px;background:#fff;color:#0f1115}
+.qc .qtag.c{background:var(--gold);color:#0f1115}
+.qc .qtz{font-weight:500;font-size:10px;letter-spacing:.04em;opacity:.75;margin-left:4px}
+.qc .qn{font-size:30px;font-weight:800;margin:5px 0 0;line-height:1.1;color:#fff}
+.qc .qs{font-size:16px;color:#fff;font-weight:600;line-height:1.25;margin-top:2px}
+.qc .qse{font-size:11px;color:#a9aeb8;margin-top:1px}
+.qc .qimg{width:58mm;height:58mm;margin-top:3.5mm;background:#fff;border-radius:3mm;padding:3mm}
 .qc .qimg svg{width:52mm;height:52mm;display:block}
-.qc .qt{font-size:13px;font-weight:700;margin-top:3.5mm}
-.qc .qte{font-size:10.5px;color:#8a8f99;margin-top:1px}
-.qc .qf{position:absolute;bottom:3.5mm;left:0;right:0;font-size:7.5px;color:#9a9fa8;letter-spacing:.08em}
+.qc .qt{font-size:13px;font-weight:700;margin-top:3.5mm;color:#fff}
+.qc .qte{font-size:10.5px;color:#a9aeb8;margin-top:1px}
+.qc .qf{position:absolute;bottom:3.5mm;left:0;right:0;font-size:7.5px;color:#7d828c;letter-spacing:.08em}
 @media print{
   @page{size:A4 portrait;margin:0}
   body.qr{background:#fff}
