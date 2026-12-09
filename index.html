@@ -124,6 +124,21 @@ body.dash{font-size:16px;background:#f3f4f6}
 .cm .sc{color:var(--ink2);font-size:12px;margin-left:6px}
 .none{font-size:13px;color:var(--ink2);padding:6px 0}
 .dmsg{padding:40px;text-align:center;color:var(--ink2)}
+.resp{margin-top:16px}
+.resp .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px}
+.resp input[type=search],.resp select{font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.resp input[type=search]{flex:1 1 200px;min-width:160px}
+.resp .del{border:0;background:#c0392b;color:#fff;font-size:15px;font-weight:600;padding:9px 16px;border-radius:8px;cursor:pointer}
+.resp .del:disabled{background:#d9b3ae;cursor:default}
+.resp .tw{overflow:auto;max-height:560px;border:1px solid var(--line);border-radius:10px}
+.resp table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.resp th{position:sticky;top:0;background:#f7f8fa;text-align:left;font-weight:700;color:var(--ink2);padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.resp td{padding:8px;border-bottom:1px solid #f0f1f3;vertical-align:top}
+.resp td.nw{white-space:nowrap}
+.resp tr.old td{color:#9aa0a8}
+.resp tr.sel td{background:#fff4f2}
+.resp .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:99px;background:#eef0f3;color:var(--ink2);margin-left:4px}
+.resp .tag.w{background:#fff4e5;color:var(--warn)}
 @media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.rank,.axis{grid-template-columns:110px 1fr 40px 40px}.cards{grid-template-columns:1fr}}
 
 /* ---------- QR cards (A6, 4 per A4)：黑底白字 ---------- */
@@ -536,7 +551,23 @@ function formClick(e){
 }
 
 /* ================= 即時儀表板 ================= */
-const D = {cat:'sample', metric:'q1', rows:[], updated:null, error:'', timer:null};
+const D = {cat:'sample', metric:'q1', rows:[], updated:null, error:'', timer:null, q:'', fp:'', sel:new Set(), busy:false, pending:false};
+const DT = () => LANG === 'zh' ? {
+  title:'全部回覆明細', note:'每一筆都看得到是誰填的。灰色＝同一人後來重填，已不列入統計。勾選後可刪除（例如測試資料），會同步從 Google 試算表刪掉。',
+  search:'搜尋姓名或建議…', all:'全部產品', del:n => `刪除選取（${n}）`, time:'時間', name:'姓名', prod:'產品', score:'分數', pick:'最打動的點', cmt:'建議',
+  old:'已被重填', prev:'預覽補傳', none:'沒有符合的回覆', confirm:n => `確定要刪除這 ${n} 筆回覆嗎？會從 Google 試算表永久刪除，無法復原。`,
+  done:n => `已刪除 ${n} 筆`, fail:'刪除失敗：', demo:'預覽模式無法刪除', count:(a, b) => `顯示 ${a} / ${b} 筆`
+} : {
+  title:'All responses', note:'See who submitted each response. Grey = superseded by a later resubmission (not counted). Tick rows to delete them (e.g. test data); they are removed from the Google Sheet too.',
+  search:'Search name or comment…', all:'All products', del:n => `Delete selected (${n})`, time:'Time', name:'Name', prod:'Product', score:'Scores', pick:'Top appeal', cmt:'Comment',
+  old:'Superseded', prev:'Preview resend', none:'No matching responses', confirm:n => `Delete these ${n} responses? They will be permanently removed from the Google Sheet.`,
+  done:n => `Deleted ${n}`, fail:'Delete failed: ', demo:'Cannot delete in preview mode', count:(a, b) => `Showing ${a} / ${b}`
+};
+const rid = r => (r.row || 0) + '|' + r.t;
+function apiDelete(items, ok, fail){
+  fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'delete', key: BOOT.key, items})})
+    .then(r => r.json()).then(j => j && j.ok ? ok(j) : fail(new Error(j && j.error || 'server error'))).catch(fail);
+}
 
 function mockRows(){
   const names = ['王志明','陳美玲','林建宏','張淑芬','李俊傑','黃雅婷','吳國華','劉佩君','蔡宗翰','楊文雄','許家豪','鄭秀英','謝明德','洪怡君','郭志偉','曾麗華','邱正雄','廖淑惠','賴冠宇','周美惠','Kevin Lin','Amy Chen'];
@@ -546,7 +577,7 @@ function mockRows(){
   names.forEach(nm => PRODUCTS.forEach(p => {
     if (rnd() < 0.18) return;
     const r = () => Math.max(1, Math.min(10, Math.round(base[p.code] + (rnd() - 0.5) * 4)));
-    const row = {t: Date.now() - Math.floor(rnd() * 3600e3), name: nm, code: p.code, product: p.name, cat: p.cat, q1: r(), q2: r(), q3: r(), q4: p.cat === 'sample' ? r() : null, opts: '', comment: cm[Math.floor(rnd() * cm.length)]};
+    const row = {row: rows.length + 2, t: Date.now() - Math.floor(rnd() * 3600e3), name: nm, code: p.code, product: p.name, cat: p.cat, q1: r(), q2: r(), q3: r(), q4: p.cat === 'sample' ? r() : null, opts: '', comment: cm[Math.floor(rnd() * cm.length)]};
     if (p.options){ row.opts = p.options.filter(() => rnd() < 0.45).join('、') || NONE_OPT; }
     rows.push(row);
   }));
@@ -556,7 +587,7 @@ function mockRows(){
 function loadDash(){
   if (DEMO){ D.rows = mockRows(); D.updated = new Date(); D.error = ''; renderDash(); return; }
   apiResults(BOOT.key,
-    r => { D.rows = r || []; D.updated = new Date(); D.error = ''; renderDash(); },
+    r => { D.rows = r || []; D.updated = new Date(); D.error = ''; const ae = document.activeElement; if (ae && ae.id === 'rq') { D.pending = true; return; } renderDash(); },
     e => { D.error = T().dErr + '（' + (e && e.message || '') + '）'; renderDash(); });
 }
 
@@ -575,10 +606,12 @@ function stats(){
     if (String(r.comment || '').trim()) s.cmts.push(r);
   });
   Object.values(by).forEach(s => { s.avg = {}; ['q1','q2','q3','q4'].forEach(q => s.avg[q] = s.cnt[q] ? s.sum[q] / s.cnt[q] : null); s.cmts.sort((a, b) => b.t - a.t); });
-  return {rows, by, people: new Set(rows.map(r => r.name)).size};
+  return {rows, by, latest: new Set(rows.map(rid)), people: new Set(rows.map(r => r.name)).size};
 }
 
 function renderDash(){
+  const tw = document.querySelector('.resp .tw'), twTop = tw ? tw.scrollTop : 0;
+  setTimeout(() => { const n = document.querySelector('.resp .tw'); if (n) n.scrollTop = twTop; }, 0);
   document.body.className = 'dash';
   const t = T(), S = stats(), qs = QSETS[D.cat], list = Object.values(S.by).filter(s => s.p.cat === D.cat);
   if (!qs.rates.find(r => r.id === D.metric)) D.metric = 'q1';
@@ -629,7 +662,46 @@ function renderDash(){
       <div class="axis"><span></span><div class="ax"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div><span></span><span></span></div>
     </div>
     <div class="cards">${cards}</div>
+    ${respPanel(S)}
   </div>`;
+}
+
+function respPanel(S){
+  const d = DT(), q = D.q.trim().toLowerCase();
+  const all = D.rows.slice().sort((a, b) => b.t - a.t);
+  const shown = all.filter(r => (!D.fp || r.code === D.fp) && (!q || String(r.name).toLowerCase().includes(q) || String(r.comment || '').toLowerCase().includes(q)));
+  const ids = new Set(D.rows.map(rid)); [...D.sel].forEach(k => { if (!ids.has(k)) D.sel.delete(k); });
+  const fmt = ts => ts ? new Date(ts).toLocaleString(LANG === 'en' ? 'en-GB' : 'zh-TW', {month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false}) : '–';
+  const scores = r => { const qs2 = QSETS[r.cat === 'concept' ? 'concept' : 'sample']; return qs2.rates.map(x => `${esc(L(x, 'short'))} <b>${r[x.id] == null || r[x.id] === '' ? '–' : esc(r[x.id])}</b>`).join(' · '); };
+  const pname = r => { const p = byCode(r.code); return p ? p.name : r.product || r.code; };
+  const allOn = shown.length && shown.every(r => D.sel.has(rid(r)));
+  const body = shown.length ? shown.map(r => {
+    const k = rid(r), old = !S.latest.has(k), on = D.sel.has(k);
+    return `<tr class="${old ? 'old' : ''} ${on ? 'sel' : ''}"><td><input type="checkbox" data-rid="${esc(k)}" ${on ? 'checked' : ''}></td>
+      <td class="nw">${esc(fmt(r.t))}</td><td class="nw"><b>${esc(r.name)}</b>${old ? `<span class="tag">${esc(d.old)}</span>` : ''}${/-preview$/.test(r.device || '') ? `<span class="tag w">${esc(d.prev)}</span>` : ''}</td>
+      <td class="nw">${esc(pname(r))}</td><td class="nw">${scores(r)}</td><td>${esc(r.opts || '')}</td><td>${esc(r.comment || '')}</td></tr>`;
+  }).join('') : `<tr><td colspan="7" class="none">${esc(d.none)}</td></tr>`;
+  return `<div class="panel resp"><h2>${esc(d.title)}</h2><p class="note">${esc(d.note)}</p>
+    <div class="bar"><input type="search" id="rq" placeholder="${esc(d.search)}" value="${esc(D.q)}">
+      <select id="rp"><option value="">${esc(d.all)}</option>${PRODUCTS.map(p => `<option value="${esc(p.code)}" ${D.fp === p.code ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+      <span class="note" style="margin:0">${esc(d.count(shown.length, all.length))}</span>
+      <button class="del" data-act="del" ${D.sel.size && !D.busy ? '' : 'disabled'}>${esc(d.del(D.sel.size))}</button></div>
+    <div class="tw"><table><thead><tr><th><input type="checkbox" data-act="selall" ${allOn ? 'checked' : ''}></th><th>${esc(d.time)}</th><th>${esc(d.name)}</th><th>${esc(d.prod)}</th><th>${esc(d.score)}</th><th>${esc(d.pick)}</th><th>${esc(d.cmt)}</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+}
+
+function shownRows(){
+  const q = D.q.trim().toLowerCase();
+  return D.rows.filter(r => (!D.fp || r.code === D.fp) && (!q || String(r.name).toLowerCase().includes(q) || String(r.comment || '').toLowerCase().includes(q)));
+}
+
+function doDelete(){
+  const d = DT(), items = D.rows.filter(r => D.sel.has(rid(r))).map(r => ({row: r.row, t: r.t}));
+  if (!items.length) return;
+  if (DEMO){ alert(d.demo); return; }
+  if (!confirm(d.confirm(items.length))) return;
+  D.busy = true; renderDash();
+  apiDelete(items, j => { D.busy = false; D.sel.clear(); D.error = ''; alert(d.done(j.deleted || 0)); loadDash(); },
+    e => { D.busy = false; D.error = d.fail + (e && e.message || ''); renderDash(); });
 }
 
 function dashClick(e){
@@ -637,6 +709,18 @@ function dashClick(e){
   if (b.dataset.act === 'lang'){ setLang(LANG === 'zh' ? 'en' : 'zh'); renderDash(); return; }
   if (b.dataset.cat){ D.cat = b.dataset.cat; D.metric = 'q1'; renderDash(); }
   if (b.dataset.metric){ D.metric = b.dataset.metric; renderDash(); }
+  if (b.dataset.act === 'del') doDelete();
+}
+function dashChange(e){
+  const el = e.target;
+  if (el.dataset.rid){ el.checked ? D.sel.add(el.dataset.rid) : D.sel.delete(el.dataset.rid); renderDash(); return; }
+  if (el.dataset.act === 'selall'){ shownRows().forEach(r => el.checked ? D.sel.add(rid(r)) : D.sel.delete(rid(r))); renderDash(); return; }
+  if (el.id === 'rp'){ D.fp = el.value; renderDash(); }
+}
+function dashInput(e){
+  if (e.target.id !== 'rq') return;
+  D.q = e.target.value; const pos = e.target.selectionStart; renderDash();
+  const n = document.getElementById('rq'); if (n){ n.focus(); try { n.setSelectionRange(pos, pos); } catch(_){} }
 }
 
 /* ================= QR 立牌列印頁（卡片固定中英對照） ================= */
@@ -676,6 +760,9 @@ function resendPreview(){
   const page = BOOT.page || 'form';
   if (page === 'dash'){
     $app.addEventListener('click', dashClick);
+    $app.addEventListener('change', dashChange);
+    $app.addEventListener('input', dashInput);
+    $app.addEventListener('focusout', e => { if (e.target.id === 'rq' && D.pending){ D.pending = false; setTimeout(renderDash, 0); } });
     $app.innerHTML = `<div class="dmsg">${esc(T().dLoading)}</div>`;
     loadDash(); D.timer = setInterval(loadDash, 15000);
   } else if (page === 'qr'){
