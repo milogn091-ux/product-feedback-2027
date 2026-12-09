@@ -657,6 +657,20 @@ function renderQr(){
   });
 }
 
+/* 預覽期間存在手機上的回覆：上線後自動補傳（成功一筆刪一筆） */
+function resendPreview(){
+  if (DEMO) return;
+  const rows = lsGet('fb_demo_rows', []);
+  if (!rows.length) return;
+  const r = rows[0];
+  const payload = Object.assign({}, r); delete payload.t;
+  payload.device = String(r.device || device()).slice(0, 30) + '-preview';
+  apiSubmit(payload, () => {
+    const left = lsGet('fb_demo_rows', []).slice(1); lsSet('fb_demo_rows', left);
+    if (left.length) resendPreview(); else localStorage.removeItem('fb_demo_rows');
+  }, () => {});
+}
+
 /* ================= 啟動 ================= */
 (function init(){
   const page = BOOT.page || 'form';
@@ -676,6 +690,7 @@ function renderQr(){
     });
     F.product = byCode(BOOT.code) || null;
     renderForm();
+    resendPreview();
   }
 })();
 </script>
