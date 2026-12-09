@@ -61,6 +61,9 @@ textarea:focus,input:focus{outline:none;border-color:var(--dark)}
 .item{display:flex;justify-content:space-between;align-items:center;width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:8px;font-size:20px;text-align:left;cursor:pointer;color:var(--ink)}
 .item small{display:block;font-size:15px;color:var(--ink2)}
 .item .ck{color:var(--ok);font-weight:700;font-size:16px;white-space:nowrap}
+.todo{margin-top:8px;border-top:2px solid var(--line);padding-top:16px}
+.todot{font-size:18px;font-weight:700;margin:0 2px 10px}
+.alldone{text-align:center;font-size:19px;font-weight:700;color:var(--ok);margin:18px 0}
 .demo{background:#fff4e5;color:var(--warn);font-size:14px;text-align:center;padding:6px;border-radius:10px;margin-bottom:8px}
 
 
@@ -232,7 +235,7 @@ const TXT = {
     nameTitle:'請輸入你的姓名', nameHint:'只要輸入一次，下一台會自動記住', namePh:'例如：王大明', start:'開始 ›',
     doneTitle:'已送出，謝謝！', doneGot:p => `${p} 的回饋已收到`,
     doneNextS:'請前往下一台，再掃一次 QR code', doneNextC:'請等候下一個概念介紹',
-    doneCount:(l, c, n) => `${l}完成 <b>${c} / ${n}</b>`, redo:'填錯了？重新填這台',
+    doneCount:(l, c, n) => `${l}完成 <b>${c} / ${n}</b>`, redo:'填錯了？重新填這台', todoTitle:'還沒填的，直接點就能填（不用再掃 QR）', allDone:'🎉 全部都填完了，感謝你的回饋！',
     landTitle:'請選擇要評分的產品', landHint:'或直接用相機掃機台上的 QR code', filled:'✓ 已填',
     dTitle:'即時結果', dUpd:'每 15 秒自動更新 · 最後更新', dPeople:'參與人數', dTotal:'總回覆數', dS:'樣機回覆', dC:'概念回覆',
     dRank:(l, m) => `${l}排名 · ${m}`, dNote:'平均分數（1–10 顆星）；同一人重填同一產品時只算最後一次',
@@ -253,7 +256,7 @@ const TXT = {
     nameTitle:'Please enter your name', nameHint:'You only need to do this once. Your phone will remember it.', namePh:'e.g. David Wang', start:'Start ›',
     doneTitle:'Sent. Thank you!', doneGot:p => `Your feedback on ${p} has been received`,
     doneNextS:'Please go to the next machine and scan its QR code', doneNextC:'Please wait for the next concept',
-    doneCount:(l, c, n) => `${l}: <b>${c} of ${n}</b> done`, redo:'Made a mistake? Fill this one in again',
+    doneCount:(l, c, n) => `${l}: <b>${c} of ${n}</b> done`, redo:'Made a mistake? Fill this one in again', todoTitle:'Not done yet. Tap to fill in (no need to scan)', allDone:'🎉 All done. Thank you for your feedback!',
     landTitle:'Choose a product to rate', landHint:'Or scan the QR code on the machine with your camera', filled:'✓ Done',
     dTitle:'Live results', dUpd:'Refreshes every 15 s · Last updated', dPeople:'Participants', dTotal:'Responses', dS:'Sample responses', dC:'Concept responses',
     dRank:(l, m) => `${l} ranking · ${m}`, dNote:'Average score (1–10 stars). If someone resubmits a product, only their latest answer counts.',
@@ -323,7 +326,7 @@ Object.assign(TXT, {
     nameTitle:'お名前を入力してください', nameHint:'入力は一度だけで大丈夫です。次の機種からは自動で入ります', namePh:'例：山田太郎', start:'開始 ›',
     doneTitle:'送信しました。ありがとうございます！', doneGot:p => `${p} へのフィードバックを受け付けました`,
     doneNextS:'次の機種へ移動し、QRコードを読み取ってください', doneNextC:'次のコンセプト紹介をお待ちください',
-    doneCount:(l, c, n) => `${l}：<b>${c} / ${n}</b> 完了`, redo:'間違えた場合：この製品をもう一度回答する',
+    doneCount:(l, c, n) => `${l}：<b>${c} / ${n}</b> 完了`, redo:'間違えた場合：この製品をもう一度回答する', todoTitle:'未回答の製品（タップで回答、QR読み取り不要）', allDone:'🎉 すべて回答済みです。ご協力ありがとうございました！',
     landTitle:'評価する製品を選んでください', landHint:'または、機器のQRコードをカメラで読み取ってください', filled:'✓ 回答済み'},
   ko: {brand:'INTENZA · 2027 신제품 피드백', demo:'미리보기 모드: 답변은 이 기기에만 저장되며 전송되지 않습니다',
     who:'이름: ', notMe:'제가 아니에요', prog:(n, t) => `질문 ${n} / ${t}`,
@@ -335,7 +338,7 @@ Object.assign(TXT, {
     nameTitle:'이름을 입력해 주세요', nameHint:'한 번만 입력하면 다음 기기부터 자동으로 기억됩니다', namePh:'예: 김민수', start:'시작 ›',
     doneTitle:'제출되었습니다. 감사합니다!', doneGot:p => `${p}에 대한 피드백이 접수되었습니다`,
     doneNextS:'다음 기기로 이동해 QR 코드를 스캔해 주세요', doneNextC:'다음 콘셉트 소개를 기다려 주세요',
-    doneCount:(l, c, n) => `${l}: <b>${c} / ${n}</b> 완료`, redo:'잘못 입력하셨나요? 이 제품 다시 작성하기',
+    doneCount:(l, c, n) => `${l}: <b>${c} / ${n}</b> 완료`, redo:'잘못 입력하셨나요? 이 제품 다시 작성하기', todoTitle:'아직 작성하지 않은 제품 (탭하면 바로 작성, QR 스캔 불필요)', allDone:'🎉 모두 완료했습니다. 감사합니다!',
     landTitle:'평가할 제품을 선택해 주세요', landHint:'또는 기기에 붙은 QR 코드를 카메라로 스캔해 주세요', filled:'✓ 완료'},
   nl: {brand:'INTENZA · 2027 FEEDBACK NIEUWE PRODUCTEN', demo:'Voorbeeldmodus: antwoorden blijven op deze telefoon en worden niet verzonden',
     who:'Naam: ', notMe:'Dat ben ik niet', prog:(n, t) => `Vraag ${n} van ${t}`,
@@ -347,7 +350,7 @@ Object.assign(TXT, {
     nameTitle:'Vul je naam in', nameHint:'Dit hoeft maar één keer; je telefoon onthoudt het', namePh:'Bijv. Jan de Vries', start:'Starten ›',
     doneTitle:'Verstuurd. Bedankt!', doneGot:p => `Je feedback over ${p} is ontvangen`,
     doneNextS:'Ga naar het volgende toestel en scan de QR-code', doneNextC:'Wacht op het volgende concept',
-    doneCount:(l, c, n) => `${l}: <b>${c} van ${n}</b> klaar`, redo:'Vergissing gemaakt? Vul dit product opnieuw in',
+    doneCount:(l, c, n) => `${l}: <b>${c} van ${n}</b> klaar`, redo:'Vergissing gemaakt? Vul dit product opnieuw in', todoTitle:'Nog niet ingevuld. Tik om in te vullen (scannen niet nodig)', allDone:'🎉 Alles ingevuld. Bedankt voor je feedback!',
     landTitle:'Kies een product om te beoordelen', landHint:'Of scan de QR-code op het toestel met je camera', filled:'✓ Klaar'},
   de: {brand:'INTENZA · 2027 FEEDBACK NEUE PRODUKTE', demo:'Vorschaumodus: Antworten bleiben auf diesem Telefon und werden nicht gesendet',
     who:'Name: ', notMe:'Das bin ich nicht', prog:(n, t) => `Frage ${n} von ${t}`,
@@ -359,7 +362,7 @@ Object.assign(TXT, {
     nameTitle:'Bitte geben Sie Ihren Namen ein', nameHint:'Nur einmal nötig – Ihr Telefon merkt sich den Namen', namePh:'z. B. Max Müller', start:'Los geht’s ›',
     doneTitle:'Gesendet. Vielen Dank!', doneGot:p => `Ihr Feedback zu ${p} ist eingegangen`,
     doneNextS:'Bitte gehen Sie zum nächsten Gerät und scannen Sie dessen QR-Code', doneNextC:'Bitte warten Sie auf das nächste Konzept',
-    doneCount:(l, c, n) => `${l}: <b>${c} von ${n}</b> erledigt`, redo:'Vertippt? Dieses Produkt noch einmal bewerten',
+    doneCount:(l, c, n) => `${l}: <b>${c} von ${n}</b> erledigt`, redo:'Vertippt? Dieses Produkt noch einmal bewerten', todoTitle:'Noch offen. Antippen zum Ausfüllen (kein Scannen nötig)', allDone:'🎉 Alles erledigt. Vielen Dank für Ihr Feedback!',
     landTitle:'Wählen Sie ein Produkt zur Bewertung', landHint:'Oder scannen Sie den QR-Code am Gerät mit Ihrer Kamera', filled:'✓ Erledigt'}
 });
 Object.entries(PTX).forEach(([lg, m]) => Object.entries(m).forEach(([code, v]) => {
@@ -486,7 +489,16 @@ function renderDone(p){
     <p style="margin-top:14px">${esc(p.cat === 'sample' ? t.doneNextS : t.doneNextC)}</p>
     <p style="font-size:17px;margin-top:18px">${t.doneCount(esc(L(QSETS[p.cat], 'label')), cnt, same.length)}</p>
     <div class="donelist">${same.map(x => `<span class="dl${done.includes(x.code) ? ' ok' : ''}">${done.includes(x.code) ? '✓ ' : ''}${esc(x.name.replace('Aeria ', ''))}</span>`).join('')}</div>
-    <button class="link" data-act="redo">${esc(t.redo)}</button></div></div>`;
+    <button class="link" data-act="redo">${esc(t.redo)}</button></div>
+    ${todoList(p, done, t)}</div>`;
+}
+function todoList(p, done, t){
+  const left = PRODUCTS.filter(x => !done.includes(x.code));
+  if (!left.length) return `<p class="alldone">${esc(t.allDone)}</p>`;
+  const cats = [p.cat].concat(['sample', 'concept'].filter(c => c !== p.cat));
+  const sec = cat => { const xs = left.filter(x => x.cat === cat); return xs.length ? `<h3>${esc(L(QSETS[cat], 'label'))}</h3>` +
+    xs.map(x => `<button class="item" data-go="${x.code}"><span>${esc(x.name)}<small>${esc(L(x, 'sub'))}</small></span><span>›</span></button>`).join('') : ''; };
+  return `<div class="todo"><div class="todot">${esc(t.todoTitle)}</div><div class="list">${cats.map(sec).join('')}</div></div>`;
 }
 
 function renderLanding(){
@@ -500,6 +512,7 @@ function renderLanding(){
 
 function startProduct(p){
   F.product = p; F.step = 0; F.ans = {}; F.opts = []; F.comment = ''; F.error = ''; F.sending = false;
+  try { const u = new URL(location.href); u.searchParams.set('p', p.code); history.replaceState(null, '', u); } catch(_){}
   renderForm(); window.scrollTo(0, 0);
 }
 
