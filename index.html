@@ -45,6 +45,10 @@ button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 .chip .box{width:30px;height:30px;border-radius:8px;border:2px solid #b4b9c3;flex:none;display:grid;place-items:center;font-size:20px;color:#fff}
 .chip.on{border-color:var(--dark);background:#eef0f3}
 .chip.on .box{background:var(--dark);border-color:var(--dark)}
+.chip .rk{width:34px;height:34px;border-radius:50%;border:2px dashed #b4b9c3;flex:none;display:grid;place-items:center;font-size:18px;font-weight:800;color:#fff}
+.chip.on .rk{background:var(--gold);border:2px solid var(--gold);color:#16181d}
+.orow.rkrow{grid-template-columns:1fr 60px 118px}
+.rkbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:16px;color:var(--ink2)}
 textarea,input[type=text]{width:100%;font-size:20px;padding:14px;border-radius:14px;border:2px solid var(--line);font-family:inherit;background:#fff;color:var(--ink)}
 textarea{min-height:130px;resize:vertical}
 textarea:focus,input:focus{outline:none;border-color:var(--dark)}
@@ -199,7 +203,14 @@ const PRODUCTS = [
   {code:'STx',   cat:'sample',  group:'STx',         name:'STx',         sub:'平板履帶跑步機（三種模式）', sub_en:'Slat treadmill (3 modes)'},
   {code:'E3',    cat:'concept', group:'e3 console',  name:'e3 Console',  sub:'外觀設計 + AI 概念', sub_en:'Design + AI concept',
     options:['外觀設計','AI 跑步教練','22" / 27" 觸控大螢幕','無線充電','IntenzaCast 投放','擴充 App'],
-    options_en:['Exterior design','AI running coach','22" / 27" touchscreen','Wireless charging','IntenzaCast','Add-on apps']},
+    options_en:['Exterior design','AI running coach','22" / 27" touchscreen','Wireless charging','IntenzaCast','Add-on apps'],
+    rank:[
+      {zh:'Tempo Run 節奏跑', en:'Tempo Run', ja:'テンポラン', ko:'템포 런', nl:'Tempo Run', de:'Tempo-Lauf'},
+      {zh:'呼吸導引', en:'Guided breathing', ja:'呼吸ガイド', ko:'호흡 가이드', nl:'Begeleide ademhaling', de:'Atemführung'},
+      {zh:'AI 語音互動', en:'AI voice interaction', ja:'AI 音声対話', ko:'AI 음성 대화', nl:'AI-spraakinteractie', de:'KI-Sprachinteraktion'},
+      {zh:'AI 處方：依當下狀態產生 program', en:'AI prescription: a program for how you feel right now', ja:'AI 処方：その時の状態に合わせたプログラム', ko:'AI 처방: 지금 상태에 맞춘 프로그램', nl:'AI-voorschrift: een programma voor hoe je je nu voelt', de:'KI-Rezept: ein Programm passend zu Ihrer aktuellen Verfassung'},
+      {zh:'依有氧強度調整的 AI program', en:'AI program based on cardio intensity', ja:'有酸素強度に合わせた AI プログラム', ko:'유산소 강도 기반 AI 프로그램', nl:'AI-programma op basis van cardio-intensiteit', de:'KI-Programm nach Ausdauerintensität'}
+    ]},
   {code:'DAP',   cat:'concept', group:'DAP+',        name:'DAP+',        sub:'雙側可調滑輪 + 可調斜躺椅', sub_en:'Dual adjustable pulley + incline bench',
     options:['4:1 / 2:1 比例切換','Landmine 選配','與 SBR+ 共用模組','可調斜躺椅'],
     options_en:['4:1 / 2:1 ratio switch','Optional landmine','Shares modules with SBR+','Adjustable incline bench']},
@@ -228,7 +239,7 @@ const TXT = {
     brand:'INTENZA · 2027 新品體驗回饋', demo:'預覽模式：資料只存在這支手機，不會送出', demoShort:'預覽模式',
     who:'填寫人：', notMe:'不是我', prog:(n, t) => `第 ${n} 題 / 共 ${t} 題`,
     scaleLo:'1 = 非常差', scaleHi:'10 = 非常好', tapStars:'請點星星評分', back:'‹ 上一題', next:'下一題 ›',
-    optsTitle:'最打動你的是哪一點？', optsHint:'可以選很多個',
+    optsTitle:'最打動你的是哪一點？', optsHint:'可以選很多個', rankTitle:'AI 應用：哪些對你最重要？', rankHint:'依重要性依序點選，先點的排第 1。不需要的可以不點，再點一次可取消。', rankNone:'都不需要', rankSel:n => `已排序 ${n} 項`, rankClear:'清除重選',
     cmtTitle:'有什麼建議嗎？', cmtHint:'一句話就好，也可以不填', cmtPh:'例如：扶手可以再長一點',
     mic:'🎤 不想打字？按手機鍵盤上的麥克風，用說的就可以', submit:'送出 ✓', sending:'送出中…',
     err:'送出失敗，請檢查網路後再按一次「送出」。',
@@ -249,7 +260,7 @@ const TXT = {
     brand:'INTENZA · 2027 NEW PRODUCT FEEDBACK', demo:'Preview mode: answers stay on this phone and are not sent', demoShort:'Preview mode',
     who:'Name: ', notMe:'Not me', prog:(n, t) => `Question ${n} of ${t}`,
     scaleLo:'1 = Terrible', scaleHi:'10 = Excellent', tapStars:'Tap a star to rate', back:'‹ Back', next:'Next ›',
-    optsTitle:'What appeals to you most?', optsHint:'Choose as many as you like',
+    optsTitle:'What appeals to you most?', optsHint:'Choose as many as you like', rankTitle:'AI features: which matter most to you?', rankHint:'Tap them in order of importance; the first one you tap is #1. Skip any you don\'t need. Tap again to remove.', rankNone:'None needed', rankSel:n => `${n} ranked`, rankClear:'Clear',
     cmtTitle:'Any suggestions?', cmtHint:'One sentence is enough, or leave it blank', cmtPh:'e.g. The handrails could be a bit longer',
     mic:'🎤 Prefer not to type? Tap the microphone on your keyboard and speak', submit:'Submit ✓', sending:'Sending…',
     err:'Could not send. Check your connection and tap Submit again.',
@@ -319,7 +330,7 @@ Object.assign(TXT, {
   ja: {brand:'INTENZA · 2027 新製品フィードバック', demo:'プレビューモード：回答はこの端末にのみ保存され、送信されません',
     who:'お名前：', notMe:'別の人です', prog:(n, t) => `質問 ${n} / ${t}`,
     scaleLo:'1 = とても悪い', scaleHi:'10 = 最高', tapStars:'星をタップして評価してください', back:'‹ 戻る', next:'次へ ›',
-    optsTitle:'最も魅力を感じた点はどれですか？', optsHint:'複数選択できます',
+    optsTitle:'最も魅力を感じた点はどれですか？', optsHint:'複数選択できます', rankTitle:'AI 機能：あなたにとって重要なのは？', rankHint:'重要な順にタップしてください（最初が1位）。不要なものは選ばなくて構いません。もう一度タップで取消。', rankNone:'どれも不要', rankSel:n => `${n} 件を順位付け`, rankClear:'やり直す',
     cmtTitle:'ご意見はありますか？', cmtHint:'一言で結構です（任意）', cmtPh:'例：ハンドルをもう少し長くしてほしい',
     mic:'🎤 文字入力が面倒な場合は、キーボードのマイクを押して話すだけで入力できます', submit:'送信 ✓', sending:'送信中…',
     err:'送信できませんでした。通信状況を確認して、もう一度「送信」を押してください。',
@@ -331,7 +342,7 @@ Object.assign(TXT, {
   ko: {brand:'INTENZA · 2027 신제품 피드백', demo:'미리보기 모드: 답변은 이 기기에만 저장되며 전송되지 않습니다',
     who:'이름: ', notMe:'제가 아니에요', prog:(n, t) => `질문 ${n} / ${t}`,
     scaleLo:'1 = 최악', scaleHi:'10 = 최고', tapStars:'별을 눌러 평가해 주세요', back:'‹ 이전', next:'다음 ›',
-    optsTitle:'가장 마음에 드는 점은 무엇인가요?', optsHint:'여러 개를 선택할 수 있습니다',
+    optsTitle:'가장 마음에 드는 점은 무엇인가요?', optsHint:'여러 개를 선택할 수 있습니다', rankTitle:'AI 기능: 무엇이 가장 중요한가요?', rankHint:'중요한 순서대로 탭하세요 (처음 탭한 것이 1위). 필요 없는 항목은 건너뛰고, 다시 탭하면 취소됩니다.', rankNone:'모두 필요 없음', rankSel:n => `${n}개 순위 지정`, rankClear:'다시 선택',
     cmtTitle:'제안하실 점이 있나요?', cmtHint:'한 문장이면 충분합니다 (선택 사항)', cmtPh:'예: 손잡이가 조금 더 길었으면 좋겠어요',
     mic:'🎤 입력이 번거로우시면 키보드의 마이크 버튼을 누르고 말씀하세요', submit:'제출 ✓', sending:'전송 중…',
     err:'전송하지 못했습니다. 네트워크 연결을 확인한 뒤 「제출」을 다시 눌러 주세요.',
@@ -343,7 +354,7 @@ Object.assign(TXT, {
   nl: {brand:'INTENZA · 2027 FEEDBACK NIEUWE PRODUCTEN', demo:'Voorbeeldmodus: antwoorden blijven op deze telefoon en worden niet verzonden',
     who:'Naam: ', notMe:'Dat ben ik niet', prog:(n, t) => `Vraag ${n} van ${t}`,
     scaleLo:'1 = Heel slecht', scaleHi:'10 = Uitstekend', tapStars:'Tik op een ster om te beoordelen', back:'‹ Terug', next:'Volgende ›',
-    optsTitle:'Wat spreekt je het meest aan?', optsHint:'Je kunt meerdere opties kiezen',
+    optsTitle:'Wat spreekt je het meest aan?', optsHint:'Je kunt meerdere opties kiezen', rankTitle:'AI-functies: wat is voor jou het belangrijkst?', rankHint:'Tik ze aan in volgorde van belang; de eerste is #1. Sla over wat je niet nodig hebt. Tik nogmaals om te verwijderen.', rankNone:'Geen nodig', rankSel:n => `${n} gerangschikt`, rankClear:'Wissen',
     cmtTitle:'Heb je suggesties?', cmtHint:'Eén zin is genoeg (optioneel)', cmtPh:'Bijv. de handgrepen mogen iets langer',
     mic:'🎤 Liever niet typen? Tik op de microfoon op je toetsenbord en spreek je antwoord in', submit:'Versturen ✓', sending:'Bezig met versturen…',
     err:'Versturen is mislukt. Controleer je verbinding en tik opnieuw op Versturen.',
@@ -355,7 +366,7 @@ Object.assign(TXT, {
   de: {brand:'INTENZA · 2027 FEEDBACK NEUE PRODUKTE', demo:'Vorschaumodus: Antworten bleiben auf diesem Telefon und werden nicht gesendet',
     who:'Name: ', notMe:'Das bin ich nicht', prog:(n, t) => `Frage ${n} von ${t}`,
     scaleLo:'1 = Furchtbar', scaleHi:'10 = Ausgezeichnet', tapStars:'Tippen Sie auf einen Stern, um zu bewerten', back:'‹ Zurück', next:'Weiter ›',
-    optsTitle:'Was spricht Sie am meisten an?', optsHint:'Mehrfachauswahl möglich',
+    optsTitle:'Was spricht Sie am meisten an?', optsHint:'Mehrfachauswahl möglich', rankTitle:'KI-Funktionen: was ist Ihnen am wichtigsten?', rankHint:'Tippen Sie in der Reihenfolge der Wichtigkeit; das erste ist Platz 1. Nicht Benötigtes einfach auslassen. Erneut tippen zum Entfernen.', rankNone:'Keine nötig', rankSel:n => `${n} gereiht`, rankClear:'Zurücksetzen',
     cmtTitle:'Haben Sie Verbesserungsvorschläge?', cmtHint:'Ein Satz genügt (optional)', cmtPh:'z. B. Die Haltegriffe könnten etwas länger sein',
     mic:'🎤 Keine Lust zu tippen? Tippen Sie auf das Mikrofon Ihrer Tastatur und sprechen Sie', submit:'Absenden ✓', sending:'Wird gesendet…',
     err:'Senden fehlgeschlagen. Bitte prüfen Sie Ihre Verbindung und tippen Sie erneut auf „Absenden“.',
@@ -406,7 +417,7 @@ function setLang(l){ LANG = LCODES.includes(l) ? l : 'en'; lsSet('fb_lang', LANG
 document.documentElement.lang = LANG === 'zh' ? 'zh-Hant' : LANG;
 
 /* ================= 填寫頁 ================= */
-const F = {product:null, step:0, ans:{}, opts:[], comment:'', sending:false, error:'', editingName:false, timer:null};
+const F = {product:null, step:0, ans:{}, opts:[], rank:[], comment:'', sending:false, error:'', editingName:false, timer:null};
 
 function device(){
   let d = lsGet('fb_dev', '');
@@ -416,6 +427,7 @@ function device(){
 function steps(p){
   const s = QSETS[p.cat].rates.map(r => Object.assign({type:'rate'}, r));
   if (p.cat === 'concept') s.push({type:'opts'});
+  if (p.rank) s.push({type:'rank'});
   s.push({type:'comment'});
   return s;
 }
@@ -454,6 +466,13 @@ function renderForm(){
     body += `<h2 class="qtitle">${esc(t.optsTitle)}</h2><p class="hint">${esc(t.optsHint)}</p><div class="chips">` +
       all.map((o, i) => `<button class="chip${F.opts.includes(o) ? ' on' : ''}" data-opt="${i}"><span class="box">${F.opts.includes(o) ? '✓' : ''}</span>${esc(optLabel(p, o))}</button>`).join('') +
       `</div><div class="nav"><button class="btn sec" data-act="back">${esc(t.back)}</button><button class="btn pri" data-act="next" ${F.opts.length ? '' : 'disabled'}>${esc(t.next)}</button></div>`;
+  } else if (cur.type === 'rank'){
+    const none = F.rank.length === 1 && F.rank[0] === -1;
+    body += `<h2 class="qtitle">${esc(t.rankTitle)}</h2><p class="hint">${esc(t.rankHint)}</p><div class="chips">` +
+      p.rank.map((r, i) => { const k = F.rank.indexOf(i); return `<button class="chip${k >= 0 ? ' on' : ''}" data-rank="${i}"><span class="rk">${k >= 0 ? k + 1 : ''}</span>${esc(r[LANG] || r.en)}</button>`; }).join('') +
+      `<button class="chip${none ? ' on' : ''}" data-rank="-1"><span class="box">${none ? '✓' : ''}</span>${esc(t.rankNone)}</button></div>
+      <div class="rkbar"><span>${none ? '' : esc(t.rankSel(F.rank.length))}</span>${F.rank.length && !none ? `<button class="link" data-act="rankclear">${esc(t.rankClear)}</button>` : ''}</div>
+      <div class="nav"><button class="btn sec" data-act="back">${esc(t.back)}</button><button class="btn pri" data-act="next" ${F.rank.length ? '' : 'disabled'}>${esc(t.next)}</button></div>`;
   } else {
     body += `<h2 class="qtitle">${esc(t.cmtTitle)}</h2><p class="hint">${esc(t.cmtHint)}</p>
       <textarea id="cmt" maxlength="500" placeholder="${esc(t.cmtPh)}">${esc(F.comment)}</textarea>
@@ -511,7 +530,7 @@ function renderLanding(){
 }
 
 function startProduct(p){
-  F.product = p; F.step = 0; F.ans = {}; F.opts = []; F.comment = ''; F.error = ''; F.sending = false;
+  F.product = p; F.step = 0; F.ans = {}; F.opts = []; F.rank = []; F.comment = ''; F.error = ''; F.sending = false;
   try { const u = new URL(location.href); u.searchParams.set('p', p.code); history.replaceState(null, '', u); } catch(_){}
   renderForm(); window.scrollTo(0, 0);
 }
@@ -521,7 +540,8 @@ function doSubmit(){
   const el = document.getElementById('cmt'); if (el) F.comment = el.value;
   const payload = {name: lsGet('fb_name', ''), code: p.code, product: p.name, cat: p.cat,
     q1: F.ans.q1 || '', q2: F.ans.q2 || '', q3: F.ans.q3 || '', q4: F.ans.q4 || '',
-    opts: F.opts.join('、'), comment: F.comment, device: device()};
+    opts: F.opts.join('、'), comment: F.comment, device: device(),
+    rank: p.rank ? (F.rank[0] === -1 ? NONE_OPT : F.rank.map((i, k) => `${k + 1}.${p.rank[i].zh}`).join('、')) : ''};
   F.sending = true; F.error = ''; renderForm();
   const ok = () => {
     const done = lsGet('fb_done', []); if (!done.includes(p.code)) done.push(p.code); lsSet('fb_done', done);
@@ -552,8 +572,15 @@ function formClick(e){
     else { F.opts = F.opts.filter(x => x !== NONE_OPT); F.opts = F.opts.includes(o) ? F.opts.filter(x => x !== o) : F.opts.concat([o]); }
     renderForm(); return;
   }
+  if (b.dataset.rank !== undefined){
+    const i = +b.dataset.rank;
+    if (i === -1) F.rank = (F.rank.length === 1 && F.rank[0] === -1) ? [] : [-1];
+    else { F.rank = F.rank.filter(x => x !== -1); F.rank = F.rank.includes(i) ? F.rank.filter(x => x !== i) : F.rank.concat([i]); }
+    renderForm(); return;
+  }
   const el = document.getElementById('cmt'); if (el) F.comment = el.value;
   switch (b.dataset.act){
+    case 'rankclear': F.rank = []; renderForm(); break;
     case 'next': F.step++; renderForm(); window.scrollTo(0, 0); break;
     case 'back': F.step = Math.max(0, F.step - 1); renderForm(); break;
     case 'submit': if (!F.sending) doSubmit(); break;
@@ -576,6 +603,13 @@ const DT = () => LANG === 'zh' ? {
   old:'Superseded', prev:'Preview resend', none:'No matching responses', confirm:n => `Delete these ${n} responses? They will be permanently removed from the Google Sheet.`,
   done:n => `Deleted ${n}`, fail:'Delete failed: ', demo:'Cannot delete in preview mode', count:(a, b) => `Showing ${a} / ${b}`
 };
+const RT = () => LANG === 'zh' ? {
+  title:'AI 應用重要性排序', note:n => `${n} 人作答；長條＝加權分數（排越前面分數越高），右側＝選擇人數 · 平均名次`,
+  cell:(c, a) => `${c} 人 · 平均 ${a}`, tip:(c, a, f) => `${c} 人選擇，平均第 ${a} 名，${f} 人排第 1`, rank:'AI 排序'
+} : {
+  title:'AI feature priority', note:n => `${n} answered; bar = weighted score (higher rank scores more), right = picks · average rank`,
+  cell:(c, a) => `${c} · avg ${a}`, tip:(c, a, f) => `${c} picked, average rank ${a}, ${f} ranked it #1`, rank:'AI ranking'
+};
 const rid = r => (r.row || 0) + '|' + r.t;
 function apiDelete(items, ok, fail){
   fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'delete', key: BOOT.key, items})})
@@ -592,6 +626,7 @@ function mockRows(){
     const r = () => Math.max(1, Math.min(10, Math.round(base[p.code] + (rnd() - 0.5) * 4)));
     const row = {row: rows.length + 2, t: Date.now() - Math.floor(rnd() * 3600e3), name: nm, code: p.code, product: p.name, cat: p.cat, q1: r(), q2: r(), q3: r(), q4: p.cat === 'sample' ? r() : null, opts: '', comment: cm[Math.floor(rnd() * cm.length)]};
     if (p.options){ row.opts = p.options.filter(() => rnd() < 0.45).join('、') || NONE_OPT; }
+    if (p.rank){ const ord = p.rank.map((x, i) => [x.zh, rnd() + i * 0.15]).sort((a, b) => a[1] - b[1]).filter(() => rnd() < 0.75); row.rank = ord.map((x, k) => `${k + 1}.${x[0]}`).join('、') || NONE_OPT; }
     rows.push(row);
   }));
   return rows.concat(lsGet('fb_demo_rows', []).map(r => Object.assign({}, r, {q1:+r.q1||null,q2:+r.q2||null,q3:+r.q3||null,q4:+r.q4||null})));
@@ -610,12 +645,15 @@ function stats(){
   D.rows.forEach(r => { const k = r.name + '|' + r.code; if (!latest[k] || r.t >= latest[k].t) latest[k] = r; });
   const rows = Object.values(latest);
   const by = {};
-  PRODUCTS.forEach(p => by[p.code] = {p, n:0, sum:{q1:0,q2:0,q3:0,q4:0}, cnt:{q1:0,q2:0,q3:0,q4:0}, opts:{}, cmts:[]});
+  PRODUCTS.forEach(p => by[p.code] = {p, n:0, sum:{q1:0,q2:0,q3:0,q4:0}, cnt:{q1:0,q2:0,q3:0,q4:0}, opts:{}, cmts:[], rk:{}, rkN:0});
   rows.forEach(r => {
     const s = by[r.code] || Object.values(by).find(x => x.p.code.toLowerCase() === String(r.code).toLowerCase()); if (!s) return;
     s.n++;
     ['q1','q2','q3','q4'].forEach(q => { const v = r[q]; if (v != null && v !== '' && !isNaN(v)){ s.sum[q] += +v; s.cnt[q]++; } });
     String(r.opts || '').split('、').filter(Boolean).forEach(o => s.opts[o] = (s.opts[o] || 0) + 1);
+    if (s.p.rank && r.rank){ s.rkN++; const n = s.p.rank.length;
+      String(r.rank).split('、').forEach(x => { const m = /^(\d+)\.(.+)$/.exec(x); if (!m) return; const nm = m[2], pos = +m[1];
+        const e = s.rk[nm] || (s.rk[nm] = {picks:0, posSum:0, first:0, score:0}); e.picks++; e.posSum += pos; if (pos === 1) e.first++; e.score += n - pos + 1; }); }
     if (String(r.comment || '').trim()) s.cmts.push(r);
   });
   Object.values(by).forEach(s => { s.avg = {}; ['q1','q2','q3','q4'].forEach(q => s.avg[q] = s.cnt[q] ? s.sum[q] / s.cnt[q] : null); s.cmts.sort((a, b) => b.t - a.t); });
@@ -651,8 +689,17 @@ function renderDash(){
       }).join('');
     }
     const cm = s.cmts.length ? `<div class="cmts">${s.cmts.map(r => `<div class="cm"><span class="nm">${esc(r.name)}</span>${esc(r.comment)}<span class="sc">${esc(t.dOverall)} ${esc(r.q1 ?? '–')}</span></div>`).join('')}</div>` : `<div class="none">${esc(t.dNoCmt)}</div>`;
+    let rk = '';
+    if (s.p.rank){
+      const R = RT(), n = s.p.rank.length, max = Math.max(1, s.rkN * n);
+      const items = s.p.rank.map(x => Object.assign({x}, s.rk[x.zh] || {picks:0, posSum:0, first:0, score:0})).sort((a, b) => b.score - a.score);
+      rk = `<div class="sub2">${esc(R.title)}</div><p class="note" style="margin:0 0 4px">${esc(R.note(s.rkN))}</p>` + items.map((e, k) => {
+        const avg = e.picks ? (e.posSum / e.picks).toFixed(1) : '–', pct = Math.round(e.score / max * 100);
+        return `<div class="orow rkrow" title="${esc(R.tip(e.picks, avg, e.first))}"><span>${k + 1}. ${esc(e.x[LANG] || e.x.en)}</span><div class="mt"><i style="width:${pct}%"></i></div><span class="c">${esc(R.cell(e.picks, avg))}</span></div>`;
+      }).join('');
+    }
     return `<div class="pc"><div class="top"><div><div class="grp">${esc(s.p.group)}</div><h3>${esc(s.p.name)}</h3></div><span class="cnt">${esc(t.dResp(s.n))}</span></div>
-      ${metrics}${opts}<div class="sub2">${esc(t.dCmt(s.cmts.length))}</div>${cm}</div>`;
+      ${metrics}${opts}${rk}<div class="sub2">${esc(t.dCmt(s.cmts.length))}</div>${cm}</div>`;
   }).join('');
 
   $app.innerHTML = `<div class="dwrap">
@@ -692,7 +739,7 @@ function respPanel(S){
     const k = rid(r), old = !S.latest.has(k), on = D.sel.has(k);
     return `<tr class="${old ? 'old' : ''} ${on ? 'sel' : ''}"><td><input type="checkbox" data-rid="${esc(k)}" ${on ? 'checked' : ''}></td>
       <td class="nw">${esc(fmt(r.t))}</td><td class="nw"><b>${esc(r.name)}</b>${old ? `<span class="tag">${esc(d.old)}</span>` : ''}${/-preview$/.test(r.device || '') ? `<span class="tag w">${esc(d.prev)}</span>` : ''}</td>
-      <td class="nw">${esc(pname(r))}</td><td class="nw">${scores(r)}</td><td>${esc(r.opts || '')}</td><td>${esc(r.comment || '')}</td></tr>`;
+      <td class="nw">${esc(pname(r))}</td><td class="nw">${scores(r)}</td><td>${esc(r.opts || '')}${r.rank ? `<br><small>${esc(RT().rank)}：${esc(r.rank)}</small>` : ''}</td><td>${esc(r.comment || '')}</td></tr>`;
   }).join('') : `<tr><td colspan="7" class="none">${esc(d.none)}</td></tr>`;
   return `<div class="panel resp"><h2>${esc(d.title)}</h2><p class="note">${esc(d.note)}</p>
     <div class="bar"><input type="search" id="rq" placeholder="${esc(d.search)}" value="${esc(D.q)}">
