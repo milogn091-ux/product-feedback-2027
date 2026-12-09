@@ -8,7 +8,7 @@
 
 const SHEET_NAME = '回饋資料';
 const ADMIN_KEY = 'intenza2027';   // ← 請改成你自己的密碼（儀表板與 QR 列印頁使用）
-const HEADERS = ['時間', '姓名', '代碼', '產品', '類別', 'Q1', 'Q2', 'Q3', 'Q4', '最打動的點', '建議', '裝置ID'];
+const HEADERS = ['時間', '姓名', '代碼', '產品', '類別', 'Q1', 'Q2', 'Q3', 'Q4', '最打動的點', '建議', '裝置ID', 'AI功能排序'];
 
 /** GitHub Pages 版：送出回饋（POST JSON） */
 function doPost(e) {
@@ -63,7 +63,7 @@ function submit(d) {
   };
   const row = [new Date(), name, code, clean_(d.product, 60), cat,
     r('q1'), r('q2'), r('q3'), r('q4'),
-    clean_(d.opts, 300), clean_(d.comment, 1000), clean_(d.device, 40)];
+    clean_(d.opts, 300), clean_(d.comment, 1000), clean_(d.device, 40), clean_(d.rank, 300)];
 
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -89,7 +89,7 @@ function getResults(key) {
       t: r[0] instanceof Date ? r[0].getTime() : 0,
       name: txt(r[1]), code: txt(r[2]), product: txt(r[3]), cat: txt(r[4]),
       q1: num(r[5]), q2: num(r[6]), q3: num(r[7]), q4: num(r[8]),
-      opts: txt(r[9]), comment: txt(r[10]), device: txt(r[11])
+      opts: txt(r[9]), comment: txt(r[10]), device: txt(r[11]), rank: txt(r[12])
     };
   });
 }
@@ -131,6 +131,9 @@ function sheet_() {
     sh.appendRow(HEADERS);
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+  } else if (sh.getLastColumn() < HEADERS.length) {
+    // 新增欄位時補上標題列
+    sh.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]).setFontWeight('bold');
   }
   return sh;
 }
