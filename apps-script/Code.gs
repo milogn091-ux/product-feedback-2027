@@ -14,6 +14,7 @@ const HEADERS = ['時間', '姓名', '代碼', '產品', '類別', 'Q1', 'Q2', '
 function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (d.action === 'delete') return json_({ ok: true, deleted: deleteRows(d.key, d.items) });
     return json_(submit(d));
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message || err) });
@@ -82,14 +83,39 @@ function getResults(key) {
   if (last < 2) return [];
   const num = function (v) { return (v === '' || v === null) ? null : Number(v); };
   const txt = function (v) { return String(v == null ? '' : v).replace(/^'/, ''); };
-  return sh.getRange(2, 1, last - 1, HEADERS.length).getValues().map(function (r) {
+  return sh.getRange(2, 1, last - 1, HEADERS.length).getValues().map(function (r, i) {
     return {
+      row: i + 2,
       t: r[0] instanceof Date ? r[0].getTime() : 0,
       name: txt(r[1]), code: txt(r[2]), product: txt(r[3]), cat: txt(r[4]),
       q1: num(r[5]), q2: num(r[6]), q3: num(r[7]), q4: num(r[8]),
-      opts: txt(r[9]), comment: txt(r[10])
+      opts: txt(r[9]), comment: txt(r[10]), device: txt(r[11])
     };
   });
+}
+
+/** 儀表板刪除（需要管理密碼）：items = [{row, t}]，時間對得上才刪，避免刪錯列 */
+function deleteRows(key, items) {
+  if (String(key || '') !== ADMIN_KEY) throw new Error('沒有權限');
+  if (!Array.isArray(items) || !items.length) return 0;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = sheet_();
+    const last = sh.getLastRow();
+    if (last < 2) return 0;
+    const times = sh.getRange(2, 1, last - 1, 1).getValues().map(function (r) {
+      return r[0] instanceof Date ? r[0].getTime() : 0;
+    });
+    const want = {};
+    items.forEach(function (it) { want[Number(it && it.t)] = true; });
+    const rows = [];
+    times.forEach(function (t, i) { if (t && want[t]) rows.push(i + 2); });
+    rows.sort(function (a, b) { return b - a; }).forEach(function (r) { sh.deleteRow(r); });
+    return rows.length;
+  } finally {
+    lock.releaseLock();
+  }
 }
 
 /** 第一次請手動執行一次：授權並建立工作表 */
