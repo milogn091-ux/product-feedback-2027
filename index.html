@@ -170,6 +170,22 @@ body.dash{font-size:16px;background:#f3f4f6}
 .resp tr.sel td{background:#fff4f2}
 .resp .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:99px;background:#eef0f3;color:var(--ink2);margin-left:4px}
 .resp .tag.w{background:#fff4e5;color:var(--warn)}
+.resp td.whoc{min-width:150px}
+.resp .pn{font-weight:600;margin-top:3px}
+.resp .tm{font-size:12px;color:var(--ink2);margin-top:2px}
+.sl{display:grid;grid-template-columns:auto 28px;gap:3px 10px;align-items:baseline;white-space:nowrap}
+.sl span{color:var(--ink2);font-size:13px}
+.sl b{text-align:right;font-size:15px}
+.bl{margin:0;padding:0;list-style:none}
+.bl li{position:relative;padding:2px 0 2px 14px;line-height:1.4}
+.bl li::before{content:'';position:absolute;left:2px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--bar)}
+.bl li.no{color:var(--ink2)} .bl li.no::before{background:#b4b9c3}
+.ol{margin:0;padding:0;list-style:none}
+.ol li{display:flex;gap:8px;align-items:flex-start;padding:2px 0;line-height:1.4}
+.ol li i{flex:none;font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--gold);color:#16181d;font-size:12px;font-weight:800;display:grid;place-items:center;margin-top:1px}
+.lh{font-size:11px;font-weight:700;color:var(--ink2);letter-spacing:.04em;margin:0 0 3px}
+.lh:not(:first-child){margin-top:10px}
+.cq{border-left:3px solid var(--line);padding:2px 0 2px 10px;line-height:1.5}
 @media (max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}.rank,.axis{grid-template-columns:110px 1fr 40px 40px}.cards{grid-template-columns:1fr}}
 
 /* ---------- QR cards (A6, 4 per A4)：黑底白字 ---------- */
@@ -648,12 +664,27 @@ const UT = () => LANG === 'zh' ? {
   avgOf:a => `Avg ${a}`, old:'Earlier version (resubmitted)', none:'No responses from this person'
 };
 const who = n => `<button class="who" data-user="${esc(n)}">${esc(n)}</button>`;
+function optList(r){
+  const p = byCode(r.code) || {}, xs = String(r.opts || '').split('、').filter(Boolean);
+  return xs.length ? `<ul class="bl">${xs.map(o => `<li class="${o === NONE_OPT ? 'no' : ''}">${esc(optLabel(p, o))}</li>`).join('')}</ul>` : '';
+}
+function rankList(r){
+  if (!r.rank) return '';
+  const p = byCode(r.code) || {};
+  if (r.rank === NONE_OPT) return `<ul class="bl"><li class="no">${esc(optLabel(p, NONE_OPT))}</li></ul>`;
+  return `<ol class="ol">${String(r.rank).split('、').map(x => { const m = /^(\d+)\.(.+)$/.exec(x); if (!m) return ''; const it = (p.rank || []).find(y => y.zh === m[2]); return `<li><i>${esc(m[1])}</i><span>${esc(it ? (it[LANG] || it.en) : m[2])}</span></li>`; }).join('')}</ol>`;
+}
+function pickCell(r){
+  const o = optList(r), k = rankList(r);
+  if (!o && !k) return '';
+  return (o ? `<div class="lh">${esc(DT().pick)}</div>${o}` : '') + (k ? `<div class="lh">${esc(RT().rank)}</div>${k}` : '');
+}
 function scoreTable(rows, p, avg){
   const u = UT(), qs = QSETS[p.cat].rates, ex = !!(p.options || p.rank);
   const sorted = rows.slice().sort((a, b) => (b[D.metric] ?? -1) - (a[D.metric] ?? -1) || b.t - a.t);
   if (!sorted.length) return `<div class="none">${esc(u.noone)}</div>`;
   return `<div class="sw"><table class="st"><thead><tr><th>${esc(u.name)}</th>${qs.map(r => `<th class="${r.id === D.metric ? 'cur' : ''}">${esc(L(r, 'short'))}</th>`).join('')}${ex ? `<th>${esc(u.pick)}</th>` : ''}</tr></thead><tbody>` +
-    sorted.map(r => `<tr><td class="nw">${who(r.name)}</td>${qs.map(q => `<td class="num">${cell(r[q.id], avg && avg[q.id])}</td>`).join('')}${ex ? `<td><small>${esc(r.opts || '')}${r.rank ? `<br>${esc(r.rank)}` : ''}</small></td>` : ''}</tr>`).join('') +
+    sorted.map(r => `<tr><td class="nw">${who(r.name)}</td>${qs.map(q => `<td class="num">${cell(r[q.id], avg && avg[q.id])}</td>`).join('')}${ex ? `<td><small>${optList(r)}${rankList(r)}</small></td>` : ''}</tr>`).join('') +
     `</tbody></table></div>`;
 }
 function cell(v, a){
@@ -675,7 +706,7 @@ function userPanel(S){
       rs.map(r => { const p = byCode(r.code) || {name: r.product || r.code}; const avg = S.by[r.code] && S.by[r.code].avg; const old = !S.latest.has(rid(r));
         return `<tr class="${old ? 'old' : ''}" ${old ? `title="${esc(u.old)}"` : ''}><td class="nw"><b>${esc(p.name)}</b>${old ? `<br><small>${esc(u.old)}</small>` : ''}</td><td class="nw">${esc(fmt(r.t))}</td>` +
           qs.map(q => `<td class="num">${cell(r[q.id], avg && avg[q.id])}${avg && avg[q.id] != null ? `<small>${esc(u.avgOf(avg[q.id].toFixed(1)))}</small>` : ''}</td>`).join('') +
-          `<td>${esc(r.opts || '')}${r.rank ? `<br><small>${esc(r.rank)}</small>` : ''}</td><td>${esc(r.comment || '')}</td></tr>`; }).join('') + `</tbody></table></div>`;
+          `<td>${pickCell(r)}</td><td>${r.comment ? `<div class="cq">${esc(r.comment)}</div>` : ''}</td></tr>`; }).join('') + `</tbody></table></div>`;
   }).join('');
   return `<div class="panel upanel" id="upanel"><div class="uh"><h2>${esc(u.uTitle(D.user))}</h2><button class="rbtn" data-act="uclose">${esc(u.close)}</button></div>
     <div class="ukp"><span>${u.uDone(latest.length, PRODUCTS.length)}</span><span>${esc(u.uAvg)} <b>${ov.length ? (ov.reduce((a, b) => a + b, 0) / ov.length).toFixed(1) : '–'}</b></span><span class="note" style="margin:0">${esc(u.uDiff)}：<span class="hi">■</span> ≥ +1　<span class="lo">■</span> ≤ −1</span></div>${body}</div>`;
@@ -810,21 +841,21 @@ function respPanel(S){
   const shown = all.filter(r => (!D.fp || r.code === D.fp) && (!q || String(r.name).toLowerCase().includes(q) || String(r.comment || '').toLowerCase().includes(q)));
   const ids = new Set(D.rows.map(rid)); [...D.sel].forEach(k => { if (!ids.has(k)) D.sel.delete(k); });
   const fmt = ts => ts ? new Date(ts).toLocaleString(LANG === 'en' ? 'en-GB' : 'zh-TW', {month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false}) : '–';
-  const scores = r => { const qs2 = QSETS[r.cat === 'concept' ? 'concept' : 'sample']; return qs2.rates.map(x => `${esc(L(x, 'short'))} <b>${r[x.id] == null || r[x.id] === '' ? '–' : esc(r[x.id])}</b>`).join(' · '); };
+  const scores = r => { const qs2 = QSETS[r.cat === 'concept' ? 'concept' : 'sample'], avg = S.by[r.code] && S.by[r.code].avg; return `<div class="sl">${qs2.rates.map(x => `<span>${esc(L(x, 'short'))}</span><b>${cell(r[x.id], avg && avg[x.id])}</b>`).join('')}</div>`; };
   const pname = r => { const p = byCode(r.code); return p ? p.name : r.product || r.code; };
   const allOn = shown.length && shown.every(r => D.sel.has(rid(r)));
   const body = shown.length ? shown.map(r => {
     const k = rid(r), old = !S.latest.has(k), on = D.sel.has(k);
     return `<tr class="${old ? 'old' : ''} ${on ? 'sel' : ''}"><td><input type="checkbox" data-rid="${esc(k)}" ${on ? 'checked' : ''}></td>
-      <td class="nw">${esc(fmt(r.t))}</td><td class="nw">${who(r.name)}${old ? `<span class="tag">${esc(d.old)}</span>` : ''}${/-preview$/.test(r.device || '') ? `<span class="tag w">${esc(d.prev)}</span>` : ''}</td>
-      <td class="nw">${esc(pname(r))}</td><td class="nw">${scores(r)}</td><td>${esc(r.opts || '')}${r.rank ? `<br><small>${esc(RT().rank)}：${esc(r.rank)}</small>` : ''}</td><td>${esc(r.comment || '')}</td></tr>`;
-  }).join('') : `<tr><td colspan="7" class="none">${esc(d.none)}</td></tr>`;
+      <td class="whoc">${who(r.name)}${old ? `<span class="tag">${esc(d.old)}</span>` : ''}${/-preview$/.test(r.device || '') ? `<span class="tag w">${esc(d.prev)}</span>` : ''}<div class="pn">${esc(pname(r))}</div><div class="tm">${esc(fmt(r.t))}</div></td>
+      <td>${scores(r)}</td><td>${pickCell(r) || '<span class="tm">–</span>'}</td><td>${r.comment ? `<div class="cq">${esc(r.comment)}</div>` : '<span class="tm">–</span>'}</td></tr>`;
+  }).join('') : `<tr><td colspan="5" class="none">${esc(d.none)}</td></tr>`;
   return `<div class="panel resp"><h2>${esc(d.title)}</h2><p class="note">${esc(d.note)}</p>
     <div class="bar"><input type="search" id="rq" placeholder="${esc(d.search)}" value="${esc(D.q)}">
       <select id="rp"><option value="">${esc(d.all)}</option>${PRODUCTS.map(p => `<option value="${esc(p.code)}" ${D.fp === p.code ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
       <span class="note" style="margin:0">${esc(d.count(shown.length, all.length))}</span>
       <button class="del" data-act="del" ${D.sel.size && !D.busy ? '' : 'disabled'}>${esc(d.del(D.sel.size))}</button></div>
-    <div class="tw"><table><thead><tr><th><input type="checkbox" data-act="selall" ${allOn ? 'checked' : ''}></th><th>${esc(d.time)}</th><th>${esc(d.name)}</th><th>${esc(d.prod)}</th><th>${esc(d.score)}</th><th>${esc(d.pick)}</th><th>${esc(d.cmt)}</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
+    <div class="tw"><table><thead><tr><th><input type="checkbox" data-act="selall" ${allOn ? 'checked' : ''}></th><th>${esc(d.name)} / ${esc(d.prod)} / ${esc(d.time)}</th><th>${esc(d.score)}</th><th>${esc(d.pick)} / ${esc(RT().rank)}</th><th>${esc(d.cmt)}</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 
 function shownRows(){
