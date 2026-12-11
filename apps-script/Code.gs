@@ -8,13 +8,14 @@
 
 const SHEET_NAME = '回饋資料';
 const ADMIN_KEY = 'intenza2027';   // ← 請改成你自己的密碼（儀表板與 QR 列印頁使用）
-const HEADERS = ['時間', '姓名', '代碼', '產品', '類別', 'Q1', 'Q2', 'Q3', 'Q4', '最打動的點', '建議', '裝置ID', 'AI功能排序'];
+const HEADERS = ['時間', '姓名', '代碼', '產品', '類別', 'Q1', 'Q2', 'Q3', 'Q4', '最打動的點', '建議', '裝置ID', 'AI功能排序', '不列入計算'];
 
 /** GitHub Pages 版：送出回饋（POST JSON） */
 function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (d.action === 'delete') return json_({ ok: true, deleted: deleteRows(d.key, d.items) });
+    if (d.action === 'exclude') return json_({ ok: true, updated: setExcluded(d.key, d.items, !!d.on) });
     return json_(submit(d));
   } catch (err) {
     return json_({ ok: false, error: String(err && err.message || err) });
@@ -89,7 +90,8 @@ function getResults(key) {
       t: r[0] instanceof Date ? r[0].getTime() : 0,
       name: txt(r[1]), code: txt(r[2]), product: txt(r[3]), cat: txt(r[4]),
       q1: num(r[5]), q2: num(r[6]), q3: num(r[7]), q4: num(r[8]),
-      opts: txt(r[9]), comment: txt(r[10]), device: txt(r[11]), rank: txt(r[12])
+      opts: txt(r[9]), comment: txt(r[10]), device: txt(r[11]), rank: txt(r[12]),
+      ex: r[13] === true || String(r[13]).trim() === '是'
     };
   });
 }
@@ -113,6 +115,31 @@ function deleteRows(key, items) {
     times.forEach(function (t, i) { if (t && want[t]) rows.push(i + 2); });
     rows.sort(function (a, b) { return b - a; }).forEach(function (r) { sh.deleteRow(r); });
     return rows.length;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** 儀表板「不列入計算」：只標記第 14 欄，不刪資料（on=false 為恢復） */
+function setExcluded(key, items, on) {
+  if (String(key || '') !== ADMIN_KEY) throw new Error('沒有權限');
+  if (!Array.isArray(items) || !items.length) return 0;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const sh = sheet_();
+    const last = sh.getLastRow();
+    if (last < 2) return 0;
+    const want = {};
+    items.forEach(function (it) { want[Number(it && it.t)] = true; });
+    const times = sh.getRange(2, 1, last - 1, 1).getValues();
+    const col = HEADERS.indexOf('不列入計算') + 1;
+    let n = 0;
+    times.forEach(function (r, i) {
+      const t = r[0] instanceof Date ? r[0].getTime() : 0;
+      if (t && want[t]) { sh.getRange(i + 2, col).setValue(on ? '是' : ''); n++; }
+    });
+    return n;
   } finally {
     lock.releaseLock();
   }
