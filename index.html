@@ -171,6 +171,10 @@ body.dash{font-size:16px;background:#f3f4f6}
 .resp .tag{display:inline-block;font-size:11px;padding:1px 6px;border-radius:99px;background:#eef0f3;color:var(--ink2);margin-left:4px}
 .resp .tag.w{background:#fff4e5;color:var(--warn)}
 .resp td.whoc{min-width:150px}
+.resp .xb{border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:600;padding:8px 14px;border-radius:8px;cursor:pointer}
+.resp .xb:disabled{opacity:.45;cursor:default}
+.resp .tag.x{background:#fdecea;color:#c0392b}
+.resp tr.ex .sl b,.resp tr.ex .cq{text-decoration:line-through}
 .resp .pn{font-weight:600;margin-top:3px}
 .resp .tm{font-size:12px;color:var(--ink2);margin-top:2px}
 .sl{display:grid;grid-template-columns:auto 28px;gap:3px 10px;align-items:baseline;white-space:nowrap}
@@ -631,14 +635,16 @@ function formClick(e){
 }
 
 /* ================= 即時儀表板 ================= */
-const D = {cat:'sample', metric:'q1', rows:[], updated:null, error:'', timer:null, q:'', fp:'', sel:new Set(), busy:false, pending:false, open:new Set(), user:'', loading:false, auto:lsGet('fb_auto', true)};
+const D = {cat:'sample', metric:'q1', rows:[], updated:null, error:'', timer:null, q:'', fp:'', sel:new Set(), busy:false, pending:false, open:new Set(), user:'', loading:false, fx:'', auto:lsGet('fb_auto', true)};
 const DT = () => LANG === 'zh' ? {
-  title:'全部回覆明細', note:'每一筆都看得到是誰填的。灰色＝同一人後來重填，已不列入統計。勾選後可刪除（例如測試資料），會同步從 Google 試算表刪掉。',
+  title:'全部回覆明細', note:'每一筆都看得到是誰填的。灰色＝同一人後來重填，已不列入統計。勾選後可以設成「不列入計算」（資料保留，隨時可恢復），或永久刪除（例如測試資料）。',
+  exOn:n => `不列入計算（${n}）`, exOff:n => `恢復計算（${n}）`, exTag:'不列入計算', exAll:'全部狀態', exOnly:'只看不列入計算的', inOnly:'只看列入計算的', exFail:'設定失敗：',
   search:'搜尋姓名或建議…', all:'全部產品', del:n => `刪除選取（${n}）`, time:'時間', name:'姓名', prod:'產品', score:'分數', pick:'最打動的點', cmt:'建議',
   old:'已被重填', prev:'預覽補傳', none:'沒有符合的回覆', confirm:n => `確定要刪除這 ${n} 筆回覆嗎？會從 Google 試算表永久刪除，無法復原。`,
   done:n => `已刪除 ${n} 筆`, fail:'刪除失敗：', demo:'預覽模式無法刪除', count:(a, b) => `顯示 ${a} / ${b} 筆`
 } : {
-  title:'All responses', note:'See who submitted each response. Grey = superseded by a later resubmission (not counted). Tick rows to delete them (e.g. test data); they are removed from the Google Sheet too.',
+  title:'All responses', note:'See who submitted each response. Grey = superseded by a later resubmission (not counted). Tick rows to exclude them from the statistics (kept, can be restored anytime) or delete them permanently (e.g. test data).',
+  exOn:n => `Exclude (${n})`, exOff:n => `Include again (${n})`, exTag:'Excluded', exAll:'All statuses', exOnly:'Excluded only', inOnly:'Counted only', exFail:'Update failed: ',
   search:'Search name or comment…', all:'All products', del:n => `Delete selected (${n})`, time:'Time', name:'Name', prod:'Product', score:'Scores', pick:'Top appeal', cmt:'Comment',
   old:'Superseded', prev:'Preview resend', none:'No matching responses', confirm:n => `Delete these ${n} responses? They will be permanently removed from the Google Sheet.`,
   done:n => `Deleted ${n}`, fail:'Delete failed: ', demo:'Cannot delete in preview mode', count:(a, b) => `Showing ${a} / ${b}`
@@ -703,8 +709,8 @@ function userPanel(S){
     const rs = mine.filter(r => (r.cat === 'concept' ? 'concept' : 'sample') === cat); if (!rs.length) return '';
     const qs = QSETS[cat].rates;
     return `<div class="sub2">${esc(L(QSETS[cat], 'label'))}</div><div class="sw"><table class="st"><thead><tr><th>${esc(u.prod)}</th><th>${esc(u.time)}</th>${qs.map(r => `<th>${esc(L(r, 'short'))}</th>`).join('')}<th>${esc(u.pick)}</th><th>${esc(u.cmt)}</th></tr></thead><tbody>` +
-      rs.map(r => { const p = byCode(r.code) || {name: r.product || r.code}; const avg = S.by[r.code] && S.by[r.code].avg; const old = !S.latest.has(rid(r));
-        return `<tr class="${old ? 'old' : ''}" ${old ? `title="${esc(u.old)}"` : ''}><td class="nw"><b>${esc(p.name)}</b>${old ? `<br><small>${esc(u.old)}</small>` : ''}</td><td class="nw">${esc(fmt(r.t))}</td>` +
+      rs.map(r => { const p = byCode(r.code) || {name: r.product || r.code}; const avg = S.by[r.code] && S.by[r.code].avg; const old = !S.latest.has(rid(r)) || !!r.ex;
+        return `<tr class="${old ? 'old' : ''}" ${old ? `title="${esc(u.old)}"` : ''}><td class="nw"><b>${esc(p.name)}</b>${old ? `<br><small>${esc(r.ex ? DT().exTag : u.old)}</small>` : ''}</td><td class="nw">${esc(fmt(r.t))}</td>` +
           qs.map(q => `<td class="num">${cell(r[q.id], avg && avg[q.id])}${avg && avg[q.id] != null ? `<small>${esc(u.avgOf(avg[q.id].toFixed(1)))}</small>` : ''}</td>`).join('') +
           `<td>${pickCell(r)}</td><td>${r.comment ? `<div class="cq">${esc(r.comment)}</div>` : ''}</td></tr>`; }).join('') + `</tbody></table></div>`;
   }).join('');
@@ -712,6 +718,18 @@ function userPanel(S){
     <div class="ukp"><span>${u.uDone(latest.length, PRODUCTS.length)}</span><span>${esc(u.uAvg)} <b>${ov.length ? (ov.reduce((a, b) => a + b, 0) / ov.length).toFixed(1) : '–'}</b></span><span class="note" style="margin:0">${esc(u.uDiff)}：<span class="hi">■</span> ≥ +1　<span class="lo">■</span> ≤ −1</span></div>${body}</div>`;
 }
 const rid = r => (r.row || 0) + '|' + r.t;
+function apiExclude(items, on, ok, fail){
+  fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'exclude', key: BOOT.key, items, on})})
+    .then(r => r.json()).then(j => j && j.ok ? ok(j) : fail(new Error(j && j.error || 'server error'))).catch(fail);
+}
+function doExclude(on){
+  const d = DT(), sel = D.rows.filter(r => D.sel.has(rid(r)) && !!r.ex !== on);
+  if (!sel.length) return;
+  if (DEMO){ sel.forEach(r => r.ex = on); D.sel.clear(); renderDash(); return; }
+  D.busy = true; renderDash();
+  apiExclude(sel.map(r => ({row: r.row, t: r.t})), on, () => { D.busy = false; sel.forEach(r => r.ex = on); D.sel.clear(); D.error = ''; renderDash(); loadDash(); },
+    e => { D.busy = false; D.error = d.exFail + (e && e.message || ''); renderDash(); });
+}
 function apiDelete(items, ok, fail){
   fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'delete', key: BOOT.key, items})})
     .then(r => r.json()).then(j => j && j.ok ? ok(j) : fail(new Error(j && j.error || 'server error'))).catch(fail);
@@ -746,7 +764,8 @@ function stats(){
   // 同一人對同一產品重填 → 只算最後一次
   const latest = {};
   D.rows.forEach(r => { const k = r.name + '|' + r.code; if (!latest[k] || r.t >= latest[k].t) latest[k] = r; });
-  const rows = Object.values(latest);
+  const latestAll = Object.values(latest);
+  const rows = latestAll.filter(r => !r.ex);
   const by = {};
   PRODUCTS.forEach(p => by[p.code] = {p, n:0, sum:{q1:0,q2:0,q3:0,q4:0}, cnt:{q1:0,q2:0,q3:0,q4:0}, opts:{}, cmts:[], rk:{}, rkN:0});
   rows.forEach(r => {
@@ -760,7 +779,7 @@ function stats(){
     if (String(r.comment || '').trim()) s.cmts.push(r);
   });
   Object.values(by).forEach(s => { s.avg = {}; ['q1','q2','q3','q4'].forEach(q => s.avg[q] = s.cnt[q] ? s.sum[q] / s.cnt[q] : null); s.cmts.sort((a, b) => b.t - a.t); });
-  return {rows, by, latest: new Set(rows.map(rid)), people: new Set(rows.map(r => r.name)).size};
+  return {rows, by, latest: new Set(latestAll.map(rid)), people: new Set(rows.map(r => r.name)).size};
 }
 
 function renderDash(){
@@ -838,29 +857,33 @@ function renderDash(){
 function respPanel(S){
   const d = DT(), q = D.q.trim().toLowerCase();
   const all = D.rows.slice().sort((a, b) => b.t - a.t);
-  const shown = all.filter(r => (!D.fp || r.code === D.fp) && (!q || String(r.name).toLowerCase().includes(q) || String(r.comment || '').toLowerCase().includes(q)));
+  const shown = all.filter(r => (!D.fp || r.code === D.fp) && (!D.fx || (D.fx === 'ex') === !!r.ex) && (!q || String(r.name).toLowerCase().includes(q) || String(r.comment || '').toLowerCase().includes(q)));
   const ids = new Set(D.rows.map(rid)); [...D.sel].forEach(k => { if (!ids.has(k)) D.sel.delete(k); });
   const fmt = ts => ts ? new Date(ts).toLocaleString(LANG === 'en' ? 'en-GB' : 'zh-TW', {month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false}) : '–';
   const scores = r => { const qs2 = QSETS[r.cat === 'concept' ? 'concept' : 'sample'], avg = S.by[r.code] && S.by[r.code].avg; return `<div class="sl">${qs2.rates.map(x => `<span>${esc(L(x, 'short'))}</span><b>${cell(r[x.id], avg && avg[x.id])}</b>`).join('')}</div>`; };
   const pname = r => { const p = byCode(r.code); return p ? p.name : r.product || r.code; };
   const allOn = shown.length && shown.every(r => D.sel.has(rid(r)));
+  const selR = D.rows.filter(r => D.sel.has(rid(r))), nEx = selR.filter(r => r.ex).length, nIn = selR.length - nEx;
   const body = shown.length ? shown.map(r => {
-    const k = rid(r), old = !S.latest.has(k), on = D.sel.has(k);
-    return `<tr class="${old ? 'old' : ''} ${on ? 'sel' : ''}"><td><input type="checkbox" data-rid="${esc(k)}" ${on ? 'checked' : ''}></td>
-      <td class="whoc">${who(r.name)}${old ? `<span class="tag">${esc(d.old)}</span>` : ''}${/-preview$/.test(r.device || '') ? `<span class="tag w">${esc(d.prev)}</span>` : ''}<div class="pn">${esc(pname(r))}</div><div class="tm">${esc(fmt(r.t))}</div></td>
+    const k = rid(r), old = !S.latest.has(k), on = D.sel.has(k), ex = !!r.ex;
+    return `<tr class="${old || ex ? 'old' : ''} ${ex ? 'ex' : ''} ${on ? 'sel' : ''}"><td><input type="checkbox" data-rid="${esc(k)}" ${on ? 'checked' : ''}></td>
+      <td class="whoc">${who(r.name)}${ex ? `<span class="tag x">${esc(d.exTag)}</span>` : ''}${old ? `<span class="tag">${esc(d.old)}</span>` : ''}${/-preview$/.test(r.device || '') ? `<span class="tag w">${esc(d.prev)}</span>` : ''}<div class="pn">${esc(pname(r))}</div><div class="tm">${esc(fmt(r.t))}</div></td>
       <td>${scores(r)}</td><td>${pickCell(r) || '<span class="tm">–</span>'}</td><td>${r.comment ? `<div class="cq">${esc(r.comment)}</div>` : '<span class="tm">–</span>'}</td></tr>`;
   }).join('') : `<tr><td colspan="5" class="none">${esc(d.none)}</td></tr>`;
   return `<div class="panel resp"><h2>${esc(d.title)}</h2><p class="note">${esc(d.note)}</p>
     <div class="bar"><input type="search" id="rq" placeholder="${esc(d.search)}" value="${esc(D.q)}">
       <select id="rp"><option value="">${esc(d.all)}</option>${PRODUCTS.map(p => `<option value="${esc(p.code)}" ${D.fp === p.code ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
       <span class="note" style="margin:0">${esc(d.count(shown.length, all.length))}</span>
+      <select id="rx"><option value="">${esc(d.exAll)}</option><option value="in" ${D.fx === 'in' ? 'selected' : ''}>${esc(d.inOnly)}</option><option value="ex" ${D.fx === 'ex' ? 'selected' : ''}>${esc(d.exOnly)}</option></select>
+      <button class="xb" data-act="exon" ${nIn && !D.busy ? '' : 'disabled'}>${esc(d.exOn(nIn))}</button>
+      <button class="xb" data-act="exoff" ${nEx && !D.busy ? '' : 'disabled'}>${esc(d.exOff(nEx))}</button>
       <button class="del" data-act="del" ${D.sel.size && !D.busy ? '' : 'disabled'}>${esc(d.del(D.sel.size))}</button></div>
     <div class="tw"><table><thead><tr><th><input type="checkbox" data-act="selall" ${allOn ? 'checked' : ''}></th><th>${esc(d.name)} / ${esc(d.prod)} / ${esc(d.time)}</th><th>${esc(d.score)}</th><th>${esc(d.pick)} / ${esc(RT().rank)}</th><th>${esc(d.cmt)}</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
 }
 
 function shownRows(){
   const q = D.q.trim().toLowerCase();
-  return D.rows.filter(r => (!D.fp || r.code === D.fp) && (!q || String(r.name).toLowerCase().includes(q) || String(r.comment || '').toLowerCase().includes(q)));
+  return D.rows.filter(r => (!D.fp || r.code === D.fp) && (!D.fx || (D.fx === 'ex') === !!r.ex) && (!q || String(r.name).toLowerCase().includes(q) || String(r.comment || '').toLowerCase().includes(q)));
 }
 
 function doDelete(){
@@ -884,6 +907,8 @@ function dashClick(e){
   if (b.dataset.cat){ D.cat = b.dataset.cat; D.metric = 'q1'; renderDash(); }
   if (b.dataset.metric){ D.metric = b.dataset.metric; renderDash(); }
   if (b.dataset.act === 'del') doDelete();
+  if (b.dataset.act === 'exon') doExclude(true);
+  if (b.dataset.act === 'exoff') doExclude(false);
   if (b.dataset.act === 'refresh'){ loadDash(); if (!DEMO) renderDash(); }
   if (b.dataset.act === 'uclose'){ D.user = ''; renderDash(); }
   if (b.dataset.open){ const c = b.dataset.open; D.open.has(c) ? D.open.delete(c) : D.open.add(c); renderDash(); }
@@ -894,6 +919,7 @@ function dashChange(e){
   if (el.dataset.rid){ el.checked ? D.sel.add(el.dataset.rid) : D.sel.delete(el.dataset.rid); renderDash(); return; }
   if (el.dataset.act === 'selall'){ shownRows().forEach(r => el.checked ? D.sel.add(rid(r)) : D.sel.delete(rid(r))); renderDash(); return; }
   if (el.id === 'rp'){ D.fp = el.value; renderDash(); }
+  if (el.id === 'rx'){ D.fx = el.value; renderDash(); }
   if (el.id === 'auto'){ setAuto(el.checked); }
   if (el.id === 'usel'){ D.user = el.value; renderDash(); }
 }
