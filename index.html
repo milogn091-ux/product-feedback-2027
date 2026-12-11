@@ -73,7 +73,31 @@ textarea:focus,input:focus{outline:none;border-color:var(--dark)}
 
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .lang{flex:none;font-size:16px;font-weight:700;padding:6px 14px;border-radius:99px;border:2px solid var(--dark);background:#fff;color:var(--dark);cursor:pointer;min-height:40px}
-.dright{display:flex;gap:12px;align-items:center}
+.dright{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.rbtn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+.rbtn:disabled{opacity:.5;cursor:default}
+.atog{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink2);cursor:pointer;user-select:none}
+.atog input{width:16px;height:16px;cursor:pointer}
+.upd .dot.off{background:#b4b9c3}
+.who{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--bar);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(47,109,181,.35);text-underline-offset:2px}
+.usel{font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:180px}
+.upanel{border:2px solid var(--bar)}
+.upanel .uh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.upanel .ukp{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 12px;font-size:15px;color:var(--ink2)}
+.upanel .ukp b{font-size:20px;color:var(--ink)}
+.st{width:100%;border-collapse:collapse;font-size:14px}
+.st th{text-align:left;color:var(--ink2);font-weight:700;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.st td{padding:6px;border-bottom:1px solid #f0f1f3;vertical-align:top}
+.st td.num{text-align:center;white-space:nowrap;font-weight:700}
+.st td.num small{display:block;font-weight:400;color:var(--ink2);font-size:11px}
+.hi{color:var(--ok)} .lo{color:#c0392b}
+.st td.nw{white-space:nowrap}
+.st tr.old td{color:#9aa0a8}
+.sw{overflow:auto}
+.pc .tg{margin-top:12px;border:1px solid var(--line);background:#f7f8fa;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:600;cursor:pointer;width:100%;text-align:left;color:var(--ink)}
+.pc .sw{margin-top:8px;max-height:360px}
+.st th.cur{color:var(--bar)}
+.cm .who{display:inline}
 .qc .qse{font-size:15px;color:#8a8f99;margin-top:1mm}
 .qc .qtz{font-weight:500;font-size:13px;letter-spacing:.04em;opacity:.8;margin-left:6px}
 .langsel{flex:none;display:inline-flex;align-items:center;gap:4px;border:2px solid var(--dark);border-radius:99px;padding:2px 6px 2px 10px;background:#fff;min-height:40px}
@@ -248,7 +272,7 @@ const TXT = {
     doneNextS:'請前往下一台，再掃一次 QR code', doneNextC:'請等候下一個概念介紹',
     doneCount:(l, c, n) => `${l}完成 <b>${c} / ${n}</b>`, redo:'填錯了？重新填這台', todoTitle:'還沒填的，直接點就能填（不用再掃 QR）', allDone:'🎉 全部都填完了，感謝你的回饋！',
     landTitle:'請選擇要評分的產品', landHint:'或直接用相機掃機台上的 QR code', filled:'✓ 已填',
-    dTitle:'即時結果', dUpd:'每 15 秒自動更新 · 最後更新', dPeople:'參與人數', dTotal:'總回覆數', dS:'樣機回覆', dC:'概念回覆',
+    dTitle:'即時結果', dUpd:'最後更新', dPeople:'參與人數', dTotal:'總回覆數', dS:'樣機回覆', dC:'概念回覆',
     dRank:(l, m) => `${l}排名 · ${m}`, dNote:'平均分數（1–10 顆星）；同一人重填同一產品時只算最後一次',
     dN:n => `${n} 人`, dNone:'尚無回覆', dResp:n => `${n} 人回覆`, dOpt:'最打動的點（可複選）',
     dVotes:(c, p) => `${c} 票 ${p}%`, dCmt:n => `文字建議（${n}）`, dNoCmt:'尚無文字建議', dOverall:'整體',
@@ -269,7 +293,7 @@ const TXT = {
     doneNextS:'Please go to the next machine and scan its QR code', doneNextC:'Please wait for the next concept',
     doneCount:(l, c, n) => `${l}: <b>${c} of ${n}</b> done`, redo:'Made a mistake? Fill this one in again', todoTitle:'Not done yet. Tap to fill in (no need to scan)', allDone:'🎉 All done. Thank you for your feedback!',
     landTitle:'Choose a product to rate', landHint:'Or scan the QR code on the machine with your camera', filled:'✓ Done',
-    dTitle:'Live results', dUpd:'Refreshes every 15 s · Last updated', dPeople:'Participants', dTotal:'Responses', dS:'Sample responses', dC:'Concept responses',
+    dTitle:'Live results', dUpd:'Last updated', dPeople:'Participants', dTotal:'Responses', dS:'Sample responses', dC:'Concept responses',
     dRank:(l, m) => `${l} ranking · ${m}`, dNote:'Average score (1–10 stars). If someone resubmits a product, only their latest answer counts.',
     dN:n => `${n}`, dNone:'No responses yet', dResp:n => `${n} ${n === 1 ? 'response' : 'responses'}`, dOpt:'Most appealing (multi-select)',
     dVotes:(c, p) => `${c} · ${p}%`, dCmt:n => `Comments (${n})`, dNoCmt:'No comments yet', dOverall:'Overall',
@@ -591,7 +615,7 @@ function formClick(e){
 }
 
 /* ================= 即時儀表板 ================= */
-const D = {cat:'sample', metric:'q1', rows:[], updated:null, error:'', timer:null, q:'', fp:'', sel:new Set(), busy:false, pending:false};
+const D = {cat:'sample', metric:'q1', rows:[], updated:null, error:'', timer:null, q:'', fp:'', sel:new Set(), busy:false, pending:false, open:new Set(), user:'', loading:false, auto:lsGet('fb_auto', true)};
 const DT = () => LANG === 'zh' ? {
   title:'全部回覆明細', note:'每一筆都看得到是誰填的。灰色＝同一人後來重填，已不列入統計。勾選後可刪除（例如測試資料），會同步從 Google 試算表刪掉。',
   search:'搜尋姓名或建議…', all:'全部產品', del:n => `刪除選取（${n}）`, time:'時間', name:'姓名', prod:'產品', score:'分數', pick:'最打動的點', cmt:'建議',
@@ -610,6 +634,52 @@ const RT = () => LANG === 'zh' ? {
   title:'AI feature priority', note:n => `${n} answered; bar = weighted score (higher rank scores more), right = picks · average rank`,
   cell:(c, a) => `${c} · avg ${a}`, tip:(c, a, f) => `${c} picked, average rank ${a}, ${f} ranked it #1`, rank:'AI ranking'
 };
+const UT = () => LANG === 'zh' ? {
+  refresh:'立即更新', loading:'更新中…', auto:'自動更新（每 15 秒）', paused:'自動更新（已暫停）',
+  who:'誰打幾分', hide:'收起', name:'姓名', time:'時間', pick:'最打動的點 / AI 排序', cmt:'建議', noone:'還沒有人填',
+  user:'依填寫人查看', allUsers:'— 選擇填寫人 —', uTitle:n => `${n} 的回饋`, close:'關閉',
+  uDone:(a, b) => `已填 <b>${a}</b> / ${b} 項`, uAvg:'整體平均', uDiff:'與大家平均比較', prod:'產品',
+  avgOf:a => `全體平均 ${a}`, old:'較早的版本（已被重填）', none:'這個人還沒有回覆'
+} : {
+  refresh:'Refresh now', loading:'Refreshing…', auto:'Auto-refresh (15 s)', paused:'Auto-refresh (paused)',
+  who:'Who gave what', hide:'Hide', name:'Name', time:'Time', pick:'Top appeal / AI ranking', cmt:'Comment', noone:'No responses yet',
+  user:'View by person', allUsers:'— Choose a person —', uTitle:n => `Feedback from ${n}`, close:'Close',
+  uDone:(a, b) => `<b>${a}</b> of ${b} done`, uAvg:'Overall average', uDiff:'vs everyone', prod:'Product',
+  avgOf:a => `Avg ${a}`, old:'Earlier version (resubmitted)', none:'No responses from this person'
+};
+const who = n => `<button class="who" data-user="${esc(n)}">${esc(n)}</button>`;
+function scoreTable(rows, p, avg){
+  const u = UT(), qs = QSETS[p.cat].rates, ex = !!(p.options || p.rank);
+  const sorted = rows.slice().sort((a, b) => (b[D.metric] ?? -1) - (a[D.metric] ?? -1) || b.t - a.t);
+  if (!sorted.length) return `<div class="none">${esc(u.noone)}</div>`;
+  return `<div class="sw"><table class="st"><thead><tr><th>${esc(u.name)}</th>${qs.map(r => `<th class="${r.id === D.metric ? 'cur' : ''}">${esc(L(r, 'short'))}</th>`).join('')}${ex ? `<th>${esc(u.pick)}</th>` : ''}</tr></thead><tbody>` +
+    sorted.map(r => `<tr><td class="nw">${who(r.name)}</td>${qs.map(q => `<td class="num">${cell(r[q.id], avg && avg[q.id])}</td>`).join('')}${ex ? `<td><small>${esc(r.opts || '')}${r.rank ? `<br>${esc(r.rank)}` : ''}</small></td>` : ''}</tr>`).join('') +
+    `</tbody></table></div>`;
+}
+function cell(v, a){
+  if (v == null || v === '') return '–';
+  const cls = a == null ? '' : (v >= a + 1 ? 'hi' : v <= a - 1 ? 'lo' : '');
+  return `<span class="${cls}">${esc(v)}</span>`;
+}
+function userPanel(S){
+  if (!D.user) return '';
+  const u = UT(), t = T();
+  const mine = D.rows.filter(r => r.name === D.user).sort((a, b) => b.t - a.t);
+  const latest = S.rows.filter(r => r.name === D.user);
+  const ov = latest.map(r => +r.q1).filter(v => !isNaN(v) && v > 0);
+  const fmt = ts => new Date(ts).toLocaleString(LANG === 'en' ? 'en-GB' : 'zh-TW', {month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', hour12:false});
+  const body = !mine.length ? `<div class="none">${esc(u.none)}</div>` : ['sample', 'concept'].map(cat => {
+    const rs = mine.filter(r => (r.cat === 'concept' ? 'concept' : 'sample') === cat); if (!rs.length) return '';
+    const qs = QSETS[cat].rates;
+    return `<div class="sub2">${esc(L(QSETS[cat], 'label'))}</div><div class="sw"><table class="st"><thead><tr><th>${esc(u.prod)}</th><th>${esc(u.time)}</th>${qs.map(r => `<th>${esc(L(r, 'short'))}</th>`).join('')}<th>${esc(u.pick)}</th><th>${esc(u.cmt)}</th></tr></thead><tbody>` +
+      rs.map(r => { const p = byCode(r.code) || {name: r.product || r.code}; const avg = S.by[r.code] && S.by[r.code].avg; const old = !S.latest.has(rid(r));
+        return `<tr class="${old ? 'old' : ''}" ${old ? `title="${esc(u.old)}"` : ''}><td class="nw"><b>${esc(p.name)}</b>${old ? `<br><small>${esc(u.old)}</small>` : ''}</td><td class="nw">${esc(fmt(r.t))}</td>` +
+          qs.map(q => `<td class="num">${cell(r[q.id], avg && avg[q.id])}${avg && avg[q.id] != null ? `<small>${esc(u.avgOf(avg[q.id].toFixed(1)))}</small>` : ''}</td>`).join('') +
+          `<td>${esc(r.opts || '')}${r.rank ? `<br><small>${esc(r.rank)}</small>` : ''}</td><td>${esc(r.comment || '')}</td></tr>`; }).join('') + `</tbody></table></div>`;
+  }).join('');
+  return `<div class="panel upanel" id="upanel"><div class="uh"><h2>${esc(u.uTitle(D.user))}</h2><button class="rbtn" data-act="uclose">${esc(u.close)}</button></div>
+    <div class="ukp"><span>${u.uDone(latest.length, PRODUCTS.length)}</span><span>${esc(u.uAvg)} <b>${ov.length ? (ov.reduce((a, b) => a + b, 0) / ov.length).toFixed(1) : '–'}</b></span><span class="note" style="margin:0">${esc(u.uDiff)}：<span class="hi">■</span> ≥ +1　<span class="lo">■</span> ≤ −1</span></div>${body}</div>`;
+}
 const rid = r => (r.row || 0) + '|' + r.t;
 function apiDelete(items, ok, fail){
   fetch(API, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'delete', key: BOOT.key, items})})
@@ -633,10 +703,12 @@ function mockRows(){
 }
 
 function loadDash(){
-  if (DEMO){ D.rows = mockRows(); D.updated = new Date(); D.error = ''; renderDash(); return; }
+  if (DEMO){ if (!D.rows.length) D.rows = mockRows(); D.updated = new Date(); D.error = ''; renderDash(); return; }
+  if (D.loading) return;
+  D.loading = true;
   apiResults(BOOT.key,
-    r => { D.rows = r || []; D.updated = new Date(); D.error = ''; const ae = document.activeElement; if (ae && ae.id === 'rq') { D.pending = true; return; } renderDash(); },
-    e => { D.error = T().dErr + '（' + (e && e.message || '') + '）'; renderDash(); });
+    r => { D.loading = false; D.rows = r || []; D.updated = new Date(); D.error = ''; const ae = document.activeElement; if (ae && ae.id === 'rq') { D.pending = true; return; } renderDash(); },
+    e => { D.loading = false; D.error = T().dErr + '（' + (e && e.message || '') + '）'; renderDash(); });
 }
 
 function stats(){
@@ -688,7 +760,7 @@ function renderDash(){
         return `<div class="orow" title="${esc(optLabel(s.p, o) + ' | ' + t.dVotes(c, pct))}"><span>${esc(optLabel(s.p, o))}</span><div class="mt"><i style="width:${pct}%"></i></div><span class="c">${esc(t.dVotes(c, pct))}</span></div>`;
       }).join('');
     }
-    const cm = s.cmts.length ? `<div class="cmts">${s.cmts.map(r => `<div class="cm"><span class="nm">${esc(r.name)}</span>${esc(r.comment)}<span class="sc">${esc(t.dOverall)} ${esc(r.q1 ?? '–')}</span></div>`).join('')}</div>` : `<div class="none">${esc(t.dNoCmt)}</div>`;
+    const cm = s.cmts.length ? `<div class="cmts">${s.cmts.map(r => `<div class="cm"><span class="nm">${who(r.name)}</span>${esc(r.comment)}<span class="sc">${esc(t.dOverall)} ${esc(r.q1 ?? '–')}</span></div>`).join('')}</div>` : `<div class="none">${esc(t.dNoCmt)}</div>`;
     let rk = '';
     if (s.p.rank){
       const R = RT(), n = s.p.rank.length, max = Math.max(1, s.rkN * n);
@@ -699,13 +771,17 @@ function renderDash(){
       }).join('');
     }
     return `<div class="pc"><div class="top"><div><div class="grp">${esc(s.p.group)}</div><h3>${esc(s.p.name)}</h3></div><span class="cnt">${esc(t.dResp(s.n))}</span></div>
-      ${metrics}${opts}${rk}<div class="sub2">${esc(t.dCmt(s.cmts.length))}</div>${cm}</div>`;
+      ${metrics}${opts}${rk}<div class="sub2">${esc(t.dCmt(s.cmts.length))}</div>${cm}
+      <button class="tg" data-open="${s.p.code}">${D.open.has(s.p.code) ? '▴ ' + esc(UT().hide) : '▾ ' + esc(UT().who)} (${s.n})</button>
+      ${D.open.has(s.p.code) ? scoreTable(S.rows.filter(r => r.code === s.p.code), s.p, s.avg) : ''}</div>`;
   }).join('');
 
   $app.innerHTML = `<div class="dwrap">
     ${DEMO ? `<div class="demo">${esc(t.dDemo)}</div>` : ''}
     <div class="dhead"><div><div class="topbar"><div class="brand">${esc(t.brand)}</div></div><h1>${esc(t.dTitle)}</h1></div>
-      <div class="dright"><div class="upd"><span class="dot"></span>${esc(t.dUpd)} ${D.updated ? D.updated.toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'zh-TW', {hour12:false}) : '–'}</div>${langBtn()}</div></div>
+      <div class="dright"><div class="upd"><span class="dot${D.auto ? '' : ' off'}"></span>${esc(t.dUpd)} ${D.updated ? D.updated.toLocaleTimeString(LANG === 'en' ? 'en-GB' : 'zh-TW', {hour12:false}) : '–'}</div>
+        <label class="atog"><input type="checkbox" id="auto" ${D.auto ? 'checked' : ''}>${esc(D.auto ? UT().auto : UT().paused)}</label>
+        <button class="rbtn" data-act="refresh" ${D.loading ? 'disabled' : ''}>⟳ ${esc(D.loading ? UT().loading : UT().refresh)}</button>${langBtn()}</div></div>
     ${D.error ? `<div class="err">${esc(D.error)}</div>` : ''}
     <div class="kpis">
       <div class="kpi"><div class="k">${esc(t.dPeople)}</div><div class="v">${S.people}</div></div>
@@ -716,7 +792,9 @@ function renderDash(){
     <div class="controls">
       <div class="seg">${['sample','concept'].map(c => `<button class="${D.cat === c ? 'on' : ''}" data-cat="${c}">${esc(L(QSETS[c], 'label'))}</button>`).join('')}</div>
       <div class="seg">${qs.rates.map(r => `<button class="${D.metric === r.id ? 'on' : ''}" data-metric="${r.id}">${esc(L(r, 'short'))}</button>`).join('')}</div>
+      <select class="usel" id="usel" aria-label="${esc(UT().user)}"><option value="">${esc(UT().user)}：${esc(UT().allUsers)}</option>${[...new Set(D.rows.map(r => r.name))].sort((a, b) => a.localeCompare(b, 'zh-Hant')).map(n => `<option value="${esc(n)}" ${D.user === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
     </div>
+    ${userPanel(S)}
     <div class="panel"><h2>${esc(t.dRank(L(qs, 'label'), mLabel))}</h2><p class="note">${esc(t.dNote)}</p>
       <div class="rank">${rank}</div>
       <div class="axis"><span></span><div class="ax"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div><span></span><span></span></div>
@@ -738,7 +816,7 @@ function respPanel(S){
   const body = shown.length ? shown.map(r => {
     const k = rid(r), old = !S.latest.has(k), on = D.sel.has(k);
     return `<tr class="${old ? 'old' : ''} ${on ? 'sel' : ''}"><td><input type="checkbox" data-rid="${esc(k)}" ${on ? 'checked' : ''}></td>
-      <td class="nw">${esc(fmt(r.t))}</td><td class="nw"><b>${esc(r.name)}</b>${old ? `<span class="tag">${esc(d.old)}</span>` : ''}${/-preview$/.test(r.device || '') ? `<span class="tag w">${esc(d.prev)}</span>` : ''}</td>
+      <td class="nw">${esc(fmt(r.t))}</td><td class="nw">${who(r.name)}${old ? `<span class="tag">${esc(d.old)}</span>` : ''}${/-preview$/.test(r.device || '') ? `<span class="tag w">${esc(d.prev)}</span>` : ''}</td>
       <td class="nw">${esc(pname(r))}</td><td class="nw">${scores(r)}</td><td>${esc(r.opts || '')}${r.rank ? `<br><small>${esc(RT().rank)}：${esc(r.rank)}</small>` : ''}</td><td>${esc(r.comment || '')}</td></tr>`;
   }).join('') : `<tr><td colspan="7" class="none">${esc(d.none)}</td></tr>`;
   return `<div class="panel resp"><h2>${esc(d.title)}</h2><p class="note">${esc(d.note)}</p>
@@ -764,18 +842,29 @@ function doDelete(){
     e => { D.busy = false; D.error = d.fail + (e && e.message || ''); renderDash(); });
 }
 
+function setAuto(on){
+  D.auto = on; lsSet('fb_auto', on);
+  clearInterval(D.timer); D.timer = null;
+  if (on){ D.timer = setInterval(loadDash, 15000); loadDash(); } else renderDash();
+}
 function dashClick(e){
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.act === 'lang'){ setLang(LANG === 'zh' ? 'en' : 'zh'); renderDash(); return; }
   if (b.dataset.cat){ D.cat = b.dataset.cat; D.metric = 'q1'; renderDash(); }
   if (b.dataset.metric){ D.metric = b.dataset.metric; renderDash(); }
   if (b.dataset.act === 'del') doDelete();
+  if (b.dataset.act === 'refresh'){ loadDash(); if (!DEMO) renderDash(); }
+  if (b.dataset.act === 'uclose'){ D.user = ''; renderDash(); }
+  if (b.dataset.open){ const c = b.dataset.open; D.open.has(c) ? D.open.delete(c) : D.open.add(c); renderDash(); }
+  if (b.dataset.user){ D.user = b.dataset.user; renderDash(); const up = document.getElementById('upanel'); if (up) up.scrollIntoView({behavior:'smooth', block:'start'}); }
 }
 function dashChange(e){
   const el = e.target;
   if (el.dataset.rid){ el.checked ? D.sel.add(el.dataset.rid) : D.sel.delete(el.dataset.rid); renderDash(); return; }
   if (el.dataset.act === 'selall'){ shownRows().forEach(r => el.checked ? D.sel.add(rid(r)) : D.sel.delete(rid(r))); renderDash(); return; }
   if (el.id === 'rp'){ D.fp = el.value; renderDash(); }
+  if (el.id === 'auto'){ setAuto(el.checked); }
+  if (el.id === 'usel'){ D.user = el.value; renderDash(); }
 }
 function dashInput(e){
   if (e.target.id !== 'rq') return;
@@ -824,7 +913,7 @@ function resendPreview(){
     $app.addEventListener('input', dashInput);
     $app.addEventListener('focusout', e => { if (e.target.id === 'rq' && D.pending){ D.pending = false; setTimeout(renderDash, 0); } });
     $app.innerHTML = `<div class="dmsg">${esc(T().dLoading)}</div>`;
-    loadDash(); D.timer = setInterval(loadDash, 15000);
+    loadDash(); if (D.auto) D.timer = setInterval(loadDash, 15000);
   } else if (page === 'qr'){
     $app.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.act === 'lang'){ setLang(LANG === 'zh' ? 'en' : 'zh'); renderQr(); } });
     renderQr();
